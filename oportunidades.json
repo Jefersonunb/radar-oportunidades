@@ -1,45 +1,12 @@
 {
  "meta": {
-  "date": "2026-12-01",
-  "scanned": 34,
-  "sources": 19,
+  "date": "2026-12-02",
+  "scanned": 68,
+  "sources": 26,
   "kept": 9,
-  "new": 6
+  "new": 1
  },
  "opps": [
-  {
-   "id": "6a451f86c4eb",
-   "url": "https://ead.fiocruz.br/processo-seletivo-interna/867",
-   "area": "ead",
-   "contract": "bolsa",
-   "elig": "remoto",
-   "window": "sempre",
-   "fit": "alta",
-   "sector": "inst",
-   "title": "Docentes a distância: Formação Pedagógica em EAD e Curso de Saúde do Trabalhador em Contexto de Emergências Climáticas (2027)",
-   "title_pt": "Docentes a distância: Formação Pedagógica em EAD e Curso de Saúde do Trabalhador em Contexto de Emergências Climáticas (2027)",
-   "company": "ENSP/Fiocruz · Educação a Distância",
-   "source": "Fiocruz EAD",
-   "location": "A distância",
-   "mode": "remoto",
-   "lang": "pt",
-   "pay": "Bolsa (valor no edital)",
-   "posted": "2026-12-01",
-   "found": "2026-12-01",
-   "checked": "2026-12-01",
-   "summary_pt": "Seleção de docentes a distância para curso de 2027 sobre saúde do trabalhador e emergências climáticas, com formação pedagógica em EAD antes do início.",
-   "why": "Saúde coletiva na Fiocruz, onde você já atua, em formato remoto que cabe junto da jornada de 40h. Segue valendo depois da posse na Enap.",
-   "reqs": [
-    "Ver no PDF da chamada: titulação mínima, experiência em EAD e área de formação"
-   ],
-   "tools": [
-    "Lattes atualizado",
-    "Comprovantes de titulação e de experiência docente"
-   ],
-   "apply": "Inscrição pela página do processo seletivo, conforme a chamada em PDF.",
-   "next": "Baixe a chamada em PDF, confira prazo e titulação e pergunte (pseletivo@ead.fiocruz.br) se a bolsa acumula com a sua bolsa atual da Fiocruz.",
-   "note": "O PDF da chamada no site da ENSP estava fora do ar em 01/12/2026; peça o edital por e-mail se o link não abrir."
-  },
   {
    "id": "5d5d636c64e6",
    "url": "https://parceiros.undp.org.br/opportunities",
@@ -59,7 +26,7 @@
    "pay": "Por produto (valor no termo de referência)",
    "deadline": "2026-12-06",
    "found": "2026-12-01",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "summary_pt": "Consultoria remota para mapear fontes de dados que permitam produzir os indicadores do ODS 18, de igualdade étnico-racial, no projeto do IBGE com o PNUD.",
    "why": "Mapeamento e análise de fontes, mais documental do que estatístico, num tema de políticas sociais. Combina com a sua experiência com bases de dados de saúde e território.",
    "reqs": [
@@ -92,7 +59,7 @@
    "pay": "Por produto (valor na proposta)",
    "deadline": "2026-12-15",
    "found": "2026-12-01",
-   "checked": "2026-12-01",
+   "checked": "2026-12-02",
    "summary_pt": "Avaliação final do projeto de cooperação do PNUD com a Enfam sobre formação e aperfeiçoamento de magistrados. Consultoria individual remota.",
    "why": "Avaliação de projeto de formação, com forte componente qualitativo: é o seu ponto mais forte e conversa com o cargo de Técnico em Assuntos Educacionais.",
    "note": "Na data final, a negociação se encerra às 17h de Brasília.",
@@ -142,7 +109,7 @@
    "next": "Entre hoje no Roster, complete o currículo no sistema e destaque os anos de pesquisa etnográfica e de trabalho com a sociedade civil.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   {
    "id": "b57dd85d4d88",
@@ -179,7 +146,7 @@
    "next": "Confira se você comprova os 5 anos em políticas de Assistência Social e as 2 publicações na área. Se sim, inscreva-se até 03/12.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   {
    "id": "8b373a79123c",
@@ -214,7 +181,7 @@
    "next": "Leia o termo de referência na página e destaque projetos de atenção primária e cooperação. O contrato de 11 meses só é viável se terminar antes da posse.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   {
    "id": "4543466c0a28",
@@ -248,7 +215,7 @@
    "next": "Leia a chamada em PDF, defina a instituição executora (UnB, Fiocruz ou, depois da posse, a Enap) e comece o projeto com folga.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   {
    "id": "e287221f9e8f",
@@ -280,7 +247,7 @@
    "next": "Veja se há grupo na UnB ou na Fiocruz com quem montar a proposta; o prazo permite articular parceiros.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
   },
   {
    "id": "73b044dd548b",
@@ -315,7 +282,45 @@
    "next": "Compare seu Lattes com os critérios do comitê de Sociologia publicados pelo CNPq antes de investir na proposta.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-01"
+   "checked": "2026-12-02"
+  },
+  {
+   "id": "2168989e2dfb",
+   "apply": "Candidatura on-line no portal de vagas do UNFPA (botão Apply) até 16/12/2026.",
+   "area": "consultoria",
+   "checked": "2026-12-02",
+   "company": "UNFPA",
+   "contract": "temporario",
+   "deadline": "2026-12-16",
+   "elig": "bsb",
+   "fit": "media",
+   "found": "2026-12-02",
+   "lang": "en",
+   "location": "Brasília, DF",
+   "mode": "presencial",
+   "next": "Some os anos de gestão de programas (UNESCO/SNJ, IGESDF, Fiocruz): se chegarem a 5, monte o perfil em inglês no portal com folga.",
+   "note": "Cargo de funcionário (contrato FTA, nível NO-C) em tempo integral: depois da posse na Enap, exigiria licença. Prazo: 23h59 de Nova York de 16/12 (01h59 de 17/12 em Brasília).",
+   "posted": "2026-12-01",
+   "reqs": [
+    "Mestrado em Sociologia, Saúde Pública, Demografia, Gênero, Administração Pública ou área afim",
+    "5 anos de experiência progressiva em desenvolvimento e população, com desenho e gestão de programas",
+    "Liderança de equipes e mobilização de recursos",
+    "Português nativo e inglês fluente; espanhol é diferencial"
+   ],
+   "sector": "inst",
+   "source": "UNFPA",
+   "summary_pt": "Cargo de quadro do UNFPA em Brasília: coordena o programa de país em população e desenvolvimento, saúde reprodutiva e gênero, com diálogo de políticas com governo e parceiros.",
+   "title": "Assistant Representative, Brasilia, Brasil, NOC, FTA",
+   "title_pt": "Representante Assistente do UNFPA no Brasil (NO-C, Brasília)",
+   "tools": [
+    "Perfil e currículo em inglês no portal de vagas do UNFPA",
+    "Diplomas de mestrado e doutorado",
+    "Comprovantes de gestão de programas e projetos"
+   ],
+   "url": "https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2003/job/35200",
+   "why": "Gestão de programa e diálogo de políticas com governo, em tema populacional e de gênero: conversa com sua experiência na UNESCO/SNJ e em saúde coletiva na Fiocruz.",
+   "window": "verificar",
+   "work_lang": "Inglês fluente (espanhol é diferencial)"
   }
  ]
 }
