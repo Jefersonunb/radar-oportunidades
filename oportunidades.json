@@ -1,10 +1,10 @@
 {
  "meta": {
   "date": "2026-12-01",
-  "scanned": 13,
-  "sources": 24,
-  "kept": 3,
-  "new": 3
+  "scanned": 34,
+  "sources": 19,
+  "kept": 9,
+  "new": 6
  },
  "opps": [
   {
@@ -37,7 +37,8 @@
     "Comprovantes de titulação e de experiência docente"
    ],
    "apply": "Inscrição pela página do processo seletivo, conforme a chamada em PDF.",
-   "next": "Baixe a chamada em PDF, confira prazo e titulação e pergunte (pseletivo@ead.fiocruz.br) se a bolsa acumula com a sua bolsa atual da Fiocruz."
+   "next": "Baixe a chamada em PDF, confira prazo e titulação e pergunte (pseletivo@ead.fiocruz.br) se a bolsa acumula com a sua bolsa atual da Fiocruz.",
+   "note": "O PDF da chamada no site da ENSP estava fora do ar em 01/12/2026; peça o edital por e-mail se o link não abrir."
   },
   {
    "id": "5d5d636c64e6",
@@ -68,8 +69,9 @@
     "Currículo no modelo pedido no termo de referência",
     "Diplomas e comprovantes de experiência"
    ],
-   "apply": "Baixar o termo de referência no portal de parceiros do PNUD e seguir o envio indicado nele.",
-   "next": "No portal, baixe o TR 146/26 pelo botão de download da linha e confira duração e produtos: o contrato precisa terminar antes da sua posse na Enap."
+   "apply": "Envio da candidatura para projetos.especiais@ibge.gov.br, conforme o termo de referência baixado no portal de parceiros do PNUD.",
+   "next": "No portal, baixe o TR 146/26 pelo botão de download da linha e confira duração e produtos: o contrato precisa terminar antes da sua posse na Enap.",
+   "posted": "2026-11-19"
   },
   {
    "id": "aaca8645847c",
@@ -101,8 +103,219 @@
     "Currículo e proposta técnica conforme o termo de referência",
     "Proposta de preço, se pedida"
    ],
-   "apply": "Baixar o termo de referência no portal de parceiros do PNUD e seguir o envio indicado nele, até as 17h de Brasília do último dia.",
-   "next": "Baixe o termo de referência no portal, veja se pede experiência prévia em avaliação de projetos de cooperação e monte uma nota metodológica curta com entrevistas e grupos focais."
+   "apply": "Envio para ic.procurement.br@undp.org, conforme o termo de referência baixado no portal de parceiros do PNUD; no último dia, até as 17h de Brasília.",
+   "next": "Baixe o termo de referência no portal, veja se pede experiência prévia em avaliação de projetos de cooperação e monte uma nota metodológica curta com entrevistas e grupos focais.",
+   "posted": "2026-12-01"
+  },
+  {
+   "id": "52ff316b2ffd",
+   "url": "https://apiroster.brasilia.unesco.org/api/public/download/de5588ee-d8ef-4a48-b596-08df4a35db56",
+   "area": "consultoria",
+   "contract": "produto",
+   "elig": "remoto",
+   "window": "ate_retorno",
+   "fit": "alta",
+   "title": "914BRZ1155 - EDITAL Nº 60/2026 - 1 vaga - Consultor Individual: estudo sociológico e socioeducacional sobre o Cursinho Popular Fanadeiro – CPOP Minas Novas",
+   "title_pt": "Estudo sociológico e socioeducacional do Cursinho Popular Fanadeiro (CPOP Minas Novas)",
+   "company": "UNESCO · MEC (SECADI)",
+   "source": "UNESCO",
+   "location": "Território nacional, com viagens a Minas Novas (MG)",
+   "mode": "remoto",
+   "lang": "pt",
+   "posted": "2026-11-27",
+   "deadline": "2026-12-03",
+   "summary_pt": "Estudo sobre perfil, trajetórias e permanência dos estudantes de um cursinho popular e sobre fatores sociais, raciais e territoriais do acesso ao ensino superior.",
+   "why": "Pede doutorado em Sociologia e pesquisa de base etnográfica: é a consultoria mais próxima da sua formação nesta varredura.",
+   "note": "Viagens a Minas Novas (MG) quando solicitadas, custeadas pelo projeto. Inscrição só pelo Roster da UNESCO.",
+   "reqs": [
+    "Doutorado em Sociologia, Ciências Humanas ou Sociais Aplicadas (obrigatório)",
+    "Ao menos 4 anos de pesquisa com ênfase em etnografia (obrigatório)",
+    "Ao menos 4 anos em projetos com a sociedade civil (obrigatório)",
+    "Entrevistas semiestruturadas, questionários e análise de dados"
+   ],
+   "tools": [
+    "Currículo preenchido no próprio Roster",
+    "Diploma de doutorado",
+    "Comprovantes de pesquisa etnográfica e de projetos com a sociedade civil"
+   ],
+   "apply": "Cadastro e candidatura na plataforma Roster da UNESCO até 03/12/2026; só vale o que for digitado no sistema.",
+   "next": "Entre hoje no Roster, complete o currículo no sistema e destaque os anos de pesquisa etnográfica e de trabalho com a sociedade civil.",
+   "sector": "inst",
+   "found": "2026-12-01",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "b57dd85d4d88",
+   "url": "https://www.gov.br/mds/pt-br/acesso-a-informacao/internacional/editais-em-selecao/2026/EDITAL_282026UNESCO.pdf",
+   "area": "consultoria",
+   "contract": "produto",
+   "elig": "remoto",
+   "window": "ate_retorno",
+   "fit": "media",
+   "title": "Projeto 914BRZ3051 - EDITAL 28/2026: Especialista em realizar estudo e avaliação dos resultados e impactos do Serviço de Convivência e Fortalecimento de Vínculos (SCFV)",
+   "title_pt": "Avaliação de resultados e impactos do Serviço de Convivência e Fortalecimento de Vínculos (SCFV)",
+   "company": "UNESCO · MDS",
+   "source": "UNESCO",
+   "location": "Domicílio do consultor (remoto)",
+   "mode": "remoto",
+   "lang": "pt",
+   "posted": "2026-11-29",
+   "deadline": "2026-12-03",
+   "summary_pt": "Avaliação nacional do SCFV no SUAS: efeitos sobre os usuários, qualidade dos grupos e integração com o trabalho social com famílias. Cinco produtos em 330 dias.",
+   "why": "Avaliação qualitativa de política social, com doutorado como critério pontuável. O ponto fraco é a exigência de experiência específica em Assistência Social.",
+   "note": "Exige 5 anos em políticas de Assistência Social e 2 publicações na área. O Roster dá prazo até 03/12; a página do MDS fala em 06/12: candidate-se até 03/12. Contrato de 330 dias.",
+   "reqs": [
+    "Graduação e mestrado em Ciências Sociais, Humanas ou Sociais Aplicadas (obrigatório)",
+    "5 anos em políticas de Assistência Social: assessoria, consultoria, docência ou gestão (obrigatório)",
+    "Ao menos 2 publicações ou trabalhos técnicos sobre Assistência Social (obrigatório)",
+    "Doutorado e experiência em monitoramento e avaliação (desejáveis)"
+   ],
+   "tools": [
+    "Currículo no Roster",
+    "Comprovantes de experiência em Assistência Social",
+    "Duas publicações ou trabalhos técnicos na área"
+   ],
+   "apply": "Candidatura pela plataforma Roster da UNESCO; só vale o que for preenchido no sistema.",
+   "next": "Confira se você comprova os 5 anos em políticas de Assistência Social e as 2 publicações na área. Se sim, inscreva-se até 03/12.",
+   "sector": "inst",
+   "found": "2026-12-01",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "8b373a79123c",
+   "url": "https://brazil.unfpa.org/pt-br/vacancies/consultoria-especialista-s%C3%AAnior-no-%C3%A2mbito-do-projeto-de-coopera%C3%A7%C3%A3o-t%C3%A9cnica-internacional-",
+   "area": "consultoria",
+   "contract": "produto",
+   "elig": "bsb",
+   "window": "ate_retorno",
+   "fit": "media",
+   "title": "Consultoria - Especialista Sênior, no âmbito do Projeto de Cooperação Técnica Internacional “Viver com Dignidade: estratégias para ampliação e qualificação do cuidado em saúde sexual e reprodutiva” (UNFPA/Ministério da Saúde)",
+   "title_pt": "Especialista sênior em saúde sexual e reprodutiva na atenção primária (UNFPA e Ministério da Saúde)",
+   "company": "UNFPA · Ministério da Saúde",
+   "source": "UNFPA",
+   "location": "Brasília, DF",
+   "mode": "presencial",
+   "lang": "pt",
+   "posted": "2026-11-26",
+   "deadline": "2026-12-08",
+   "summary_pt": "Assistência técnica à Secretaria de Atenção Primária do Ministério da Saúde em saúde sexual e reprodutiva: plano de trabalho, manuais, capacitação e acompanhamento territorial.",
+   "why": "Atenção primária e articulação interinstitucional, que você faz no PICAPS. Aceita formação em ciências sociais em saúde; falta a experiência específica em saúde sexual e reprodutiva.",
+   "note": "Presencial em Brasília, 11 meses, com viagens. Entrevista on-line com os 5 mais bem pontuados.",
+   "reqs": [
+    "Graduação em saúde, gestão em saúde, ciências sociais em saúde ou áreas relacionadas (obrigatório)",
+    "Experiência em gestão de projetos, articulação interinstitucional ou cooperação técnica (obrigatório)",
+    "Pontuam: anos em saúde sexual e reprodutiva, em políticas públicas e estudos na área"
+   ],
+   "tools": [
+    "Currículo",
+    "Comprovantes de experiência em gestão de projetos e cooperação técnica"
+   ],
+   "apply": "Pelo link de inscrição na página de vagas do UNFPA Brasil, até 08/12/2026.",
+   "next": "Leia o termo de referência na página e destaque projetos de atenção primária e cooperação. O contrato de 11 meses só é viável se terminar antes da posse.",
+   "sector": "inst",
+   "found": "2026-12-01",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "4543466c0a28",
+   "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-23-2026/chamada-publica-cnpq-N-23-2026",
+   "area": "bolsa",
+   "contract": "fomento",
+   "elig": "remoto",
+   "window": "sempre",
+   "fit": "alta",
+   "title": "Chamada CNPq/MIR Nº 23/2026 - Programa Lélia Gonzalez de fomento a pesquisas sobre desigualdades étnico-raciais na ciência, na educação e na sociedade brasileiras",
+   "title_pt": "Programa Lélia Gonzalez: financiamento de pesquisas sobre desigualdades étnico-raciais (CNPq/MIR 23/2026)",
+   "company": "CNPq · Ministério da Igualdade Racial",
+   "source": "CNPq",
+   "location": "Nacional (projeto pode ser executado em Brasília)",
+   "mode": "remoto",
+   "lang": "pt",
+   "posted": "2026-11-19",
+   "deadline": "2027-03-01",
+   "summary_pt": "Financia projetos de pesquisa sobre formação e reprodução das desigualdades étnico-raciais e seus efeitos na ciência, na educação e na sociedade.",
+   "why": "Chamada temática de sociologia das desigualdades, com prazo longo para montar um projeto com território, saúde ou educação.",
+   "reqs": [
+    "Ver na chamada em PDF: titulação, vínculo formal com a instituição executora e faixas de valor",
+    "Projeto de pesquisa no tema da chamada"
+   ],
+   "tools": [
+    "Lattes atualizado",
+    "Projeto de pesquisa",
+    "Declaração de vínculo com a instituição executora"
+   ],
+   "apply": "Submissão pela Plataforma Integrada Carlos Chagas do CNPq até 01/03/2027.",
+   "next": "Leia a chamada em PDF, defina a instituição executora (UnB, Fiocruz ou, depois da posse, a Enap) e comece o projeto com folga.",
+   "sector": "inst",
+   "found": "2026-12-01",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "e287221f9e8f",
+   "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-38-2026/chamada-publica-cnpq-N-38-2026",
+   "area": "bolsa",
+   "contract": "fomento",
+   "elig": "remoto",
+   "window": "sempre",
+   "fit": "media",
+   "title": "Chamada CNPq N° 38/2026 - Ciência, Tecnologia e Inovação para Enfrentamento ao Feminicídio",
+   "title_pt": "Pesquisas para o enfrentamento ao feminicídio e à violência de gênero (CNPq 38/2026)",
+   "company": "CNPq",
+   "source": "CNPq",
+   "location": "Nacional",
+   "mode": "remoto",
+   "lang": "pt",
+   "deadline": "2027-03-02",
+   "summary_pt": "Apoia projetos de pesquisa sobre proteção, prevenção e enfrentamento do feminicídio e da violência de gênero contra mulheres.",
+   "why": "Tema de sociologia da violência e de políticas públicas; cabe abordagem territorial e qualitativa.",
+   "reqs": [
+    "Ver na chamada em PDF: titulação, vínculo institucional e valores"
+   ],
+   "tools": [
+    "Lattes atualizado",
+    "Projeto de pesquisa",
+    "Declaração de vínculo com a instituição executora"
+   ],
+   "apply": "Submissão pela Plataforma Integrada Carlos Chagas do CNPq até 02/03/2027.",
+   "next": "Veja se há grupo na UnB ou na Fiocruz com quem montar a proposta; o prazo permite articular parceiros.",
+   "sector": "inst",
+   "found": "2026-12-01",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "73b044dd548b",
+   "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-33-2026/chamada-publica-cnpq-N-33-2026",
+   "area": "bolsa",
+   "contract": "bolsa",
+   "elig": "remoto",
+   "window": "sempre",
+   "fit": "media",
+   "title": "Chamada CNPq N° 33/2026 - Bolsas de Produtividade do CNPq",
+   "title_pt": "Bolsa de Produtividade em Pesquisa (PQ) do CNPq, chamada 33/2026",
+   "company": "CNPq",
+   "source": "CNPq",
+   "location": "Nacional",
+   "mode": "remoto",
+   "lang": "pt",
+   "pay": "Nível C: R$ 1.100/mês + R$ 1.000 de adicional de bancada",
+   "posted": "2026-10-07",
+   "deadline": "2027-01-07",
+   "summary_pt": "Bolsas de produtividade para pesquisadores com produção de destaque, julgadas pelo comitê de Sociologia.",
+   "why": "O nível C exige ao menos dois anos de doutorado, e você tem quatro. É concorrida e depende de produção recente.",
+   "reqs": [
+    "Doutorado há pelo menos 2 anos (nível C)",
+    "Vínculo com instituição de pesquisa",
+    "Produção recente avaliada pelo comitê da área"
+   ],
+   "tools": [
+    "Lattes atualizado até a data de submissão",
+    "Projeto de pesquisa"
+   ],
+   "apply": "Submissão pela Plataforma Integrada Carlos Chagas até 07/01/2027.",
+   "next": "Compare seu Lattes com os critérios do comitê de Sociologia publicados pelo CNPq antes de investir na proposta.",
+   "sector": "inst",
+   "found": "2026-12-01",
+   "checked": "2026-12-01"
   }
  ]
 }
