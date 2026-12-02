@@ -1,0 +1,108 @@
+{
+ "meta": {
+  "date": "2026-12-01",
+  "scanned": 13,
+  "sources": 24,
+  "kept": 3,
+  "new": 3
+ },
+ "opps": [
+  {
+   "id": "6a451f86c4eb",
+   "url": "https://ead.fiocruz.br/processo-seletivo-interna/867",
+   "area": "ead",
+   "contract": "bolsa",
+   "elig": "remoto",
+   "window": "sempre",
+   "fit": "alta",
+   "sector": "inst",
+   "title": "Docentes a distância: Formação Pedagógica em EAD e Curso de Saúde do Trabalhador em Contexto de Emergências Climáticas (2027)",
+   "title_pt": "Docentes a distância: Formação Pedagógica em EAD e Curso de Saúde do Trabalhador em Contexto de Emergências Climáticas (2027)",
+   "company": "ENSP/Fiocruz · Educação a Distância",
+   "source": "Fiocruz EAD",
+   "location": "A distância",
+   "mode": "remoto",
+   "lang": "pt",
+   "pay": "Bolsa (valor no edital)",
+   "posted": "2026-12-01",
+   "found": "2026-12-01",
+   "checked": "2026-12-01",
+   "summary_pt": "Seleção de docentes a distância para curso de 2027 sobre saúde do trabalhador e emergências climáticas, com formação pedagógica em EAD antes do início.",
+   "why": "Saúde coletiva na Fiocruz, onde você já atua, em formato remoto que cabe junto da jornada de 40h. Segue valendo depois da posse na Enap.",
+   "reqs": [
+    "Ver no PDF da chamada: titulação mínima, experiência em EAD e área de formação"
+   ],
+   "tools": [
+    "Lattes atualizado",
+    "Comprovantes de titulação e de experiência docente"
+   ],
+   "apply": "Inscrição pela página do processo seletivo, conforme a chamada em PDF.",
+   "next": "Baixe a chamada em PDF, confira prazo e titulação e pergunte (pseletivo@ead.fiocruz.br) se a bolsa acumula com a sua bolsa atual da Fiocruz."
+  },
+  {
+   "id": "5d5d636c64e6",
+   "url": "https://parceiros.undp.org.br/opportunities",
+   "area": "consultoria",
+   "contract": "produto",
+   "elig": "remoto",
+   "window": "ate_retorno",
+   "fit": "alta",
+   "sector": "inst",
+   "title": "PROJETO BRA 23/023 - TR 146/26 - Consultoria especializada (pessoa física) para levantamento de fontes de dados para a produção de indicadores relacionados ao ODS 18 - Igualdade Étnico-Racial",
+   "title_pt": "Levantamento de fontes de dados para indicadores do ODS 18 – Igualdade Étnico-Racial (TR 146/26)",
+   "company": "PNUD · IBGE",
+   "source": "PNUD",
+   "location": "Remoto",
+   "mode": "remoto",
+   "lang": "pt",
+   "pay": "Por produto (valor no termo de referência)",
+   "deadline": "2026-12-06",
+   "found": "2026-12-01",
+   "checked": "2026-12-01",
+   "summary_pt": "Consultoria remota para mapear fontes de dados que permitam produzir os indicadores do ODS 18, de igualdade étnico-racial, no projeto do IBGE com o PNUD.",
+   "why": "Mapeamento e análise de fontes, mais documental do que estatístico, num tema de políticas sociais. Combina com a sua experiência com bases de dados de saúde e território.",
+   "reqs": [
+    "Ver no termo de referência: formação, anos de experiência e produtos"
+   ],
+   "tools": [
+    "Currículo no modelo pedido no termo de referência",
+    "Diplomas e comprovantes de experiência"
+   ],
+   "apply": "Baixar o termo de referência no portal de parceiros do PNUD e seguir o envio indicado nele.",
+   "next": "No portal, baixe o TR 146/26 pelo botão de download da linha e confira duração e produtos: o contrato precisa terminar antes da sua posse na Enap."
+  },
+  {
+   "id": "aaca8645847c",
+   "url": "https://parceiros.undp.org.br/opportunities",
+   "area": "consultoria",
+   "contract": "produto",
+   "elig": "remoto",
+   "window": "ate_retorno",
+   "fit": "alta",
+   "sector": "inst",
+   "title": "IC - UNDP-BRA-01299 - Consultoria para Avaliação Final do Projeto BRA/21/010 (Formação Judicial Qualitativa)",
+   "title_pt": "Avaliação final do projeto BRA/21/010, Formação Judicial Qualitativa (UNDP-BRA-01299)",
+   "company": "PNUD · Enfam",
+   "source": "PNUD",
+   "location": "Remoto",
+   "mode": "remoto",
+   "lang": "pt",
+   "pay": "Por produto (valor na proposta)",
+   "deadline": "2026-12-15",
+   "found": "2026-12-01",
+   "checked": "2026-12-01",
+   "summary_pt": "Avaliação final do projeto de cooperação do PNUD com a Enfam sobre formação e aperfeiçoamento de magistrados. Consultoria individual remota.",
+   "why": "Avaliação de projeto de formação, com forte componente qualitativo: é o seu ponto mais forte e conversa com o cargo de Técnico em Assuntos Educacionais.",
+   "note": "Na data final, a negociação se encerra às 17h de Brasília.",
+   "reqs": [
+    "Ver no termo de referência: formação, experiência em avaliação de projetos e produtos"
+   ],
+   "tools": [
+    "Currículo e proposta técnica conforme o termo de referência",
+    "Proposta de preço, se pedida"
+   ],
+   "apply": "Baixar o termo de referência no portal de parceiros do PNUD e seguir o envio indicado nele, até as 17h de Brasília do último dia.",
+   "next": "Baixe o termo de referência no portal, veja se pede experiência prévia em avaliação de projetos de cooperação e monte uma nota metodológica curta com entrevistas e grupos focais."
+  }
+ ]
+}

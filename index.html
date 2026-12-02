@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de Oportunidades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F5F8; --surface:#FFFFFF; --ink:#0F1F2E; --muted:#56687A; --line:#D3DBE3;
+  --accent:#0B6E69; --accent-ink:#FFFFFF; --accent-soft:#DCF1EE; --sun:#F2B705;
+  --ok:#0C7446; --ok-soft:#DDF3E7; --warn:#9A5200; --warn-soft:#FCEBD3; --bad:#B3261E;
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0C131A; --surface:#141D26; --ink:#E7EDF3; --muted:#93A3B3; --line:#263340;
+    --accent:#5CC9BF; --accent-ink:#04201D; --accent-soft:#12332F; --sun:#F5C83A;
+    --ok:#56C892; --ok-soft:#12301F; --warn:#F0AC55; --warn-soft:#3A2810; --bad:#FF8A80;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0C131A; --surface:#141D26; --ink:#E7EDF3; --muted:#93A3B3; --line:#263340;
+  --accent:#5CC9BF; --accent-ink:#04201D; --accent-soft:#12332F; --sun:#F5C83A;
+  --ok:#56C892; --ok-soft:#12301F; --warn:#F0AC55; --warn-soft:#3A2810; --bad:#FF8A80;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+
+/* header */
+.top{position:relative;background:var(--surface);border-bottom:1px solid var(--line);overflow:hidden}
+#tiles{position:absolute;inset:0;width:100%;height:100%;display:block}
+.top .wrap{position:relative;padding-top:20px;padding-bottom:16px;display:flex;flex-direction:column;gap:10px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--surface);align-self:flex-start;padding:2px 6px;border-radius:4px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,9vw,56px);line-height:.95;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1 span{background:var(--surface);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 6px 2px 0}
+.rule{margin:0;max-width:52ch;background:var(--surface);align-self:flex-start;padding:4px 8px 4px 0;border-radius:4px;color:var(--ink)}
+.rule b{font-weight:600}
+
+/* sweep strip */
+.sweep{background:var(--ink);color:var(--paper)}
+.sweep .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;padding-top:9px;padding-bottom:9px;font-family:var(--mono);font-size:12.5px}
+.sweep b{font-weight:500;color:var(--sun)}
+
+/* tabs */
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+nav.tabs a{flex:0 0 auto;padding:12px 12px 10px;text-decoration:none;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+
+main{padding:18px 0 56px}
+section.view{display:none;flex-direction:column;gap:16px}
+section.view.on{display:flex}
+h2{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.1;margin:8px 0 0;text-wrap:balance}
+h3{font-family:var(--display);font-weight:700;font-size:18px;margin:0}
+p{margin:0}
+.lede{color:var(--muted);max-width:65ch}
+
+/* filters */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;cursor:pointer;font-weight:500;font-size:14.5px;display:inline-flex;gap:7px;align-items:center}
+.chip .n{font-family:var(--mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip[aria-pressed="true"] .n{color:var(--accent-ink);opacity:.85}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.controls label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);min-width:0}
+.controls .wide{grid-column:1/-1}
+select,input[type="search"],textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:8px 12px;cursor:pointer;font-weight:500;font-size:14.5px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.small{padding:6px 10px;font-size:14px}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.count{font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+/* job cards */
+#list{display:flex;flex-direction:column;gap:12px}
+.job{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.job.e-bsb{border-left-color:var(--accent)}
+.job.e-ok{border-left-color:var(--ok)}
+.job.e-no{border-left-color:var(--warn)}
+.job.done{opacity:.62}
+.job .head{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.job h3{font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.job .orig{font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.job .co{font-weight:600}
+.new{flex:0 0 auto;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--sun);color:#1A1400;border-radius:4px;padding:2px 6px;margin-top:3px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;border-radius:6px;padding:2px 8px;border:1px solid var(--line);color:var(--ink);background:transparent}
+.tag.bsb{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.tag.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+.tag.no{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:600}
+.tag.pay{font-family:var(--mono);font-size:12.5px}
+.job .sum{max-width:65ch}
+.job .note{font-size:14px;color:var(--warn);max-width:65ch}
+.job .meta{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.job .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:22px 16px;color:var(--muted)}
+.notice{background:var(--warn-soft);border:1px solid var(--warn);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:14.5px}
+#digestBox{display:none;flex-direction:column;gap:8px}
+#digestBox.on{display:flex}
+#digestText{min-height:220px;font-family:var(--mono);font-size:13px;line-height:1.45}
+
+/* sources */
+.group{display:flex;flex-direction:column;gap:8px}
+.src{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.src .line1{display:flex;gap:8px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.src .name{font-weight:600;font-size:16.5px}
+.src .how{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:2px 6px;border:1px solid var(--line);color:var(--muted)}
+.src .how.auto{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.src .how.man{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.src p{color:var(--muted);font-size:14.5px;max-width:65ch}
+.src .links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px}
+.src .how.busca{border-color:var(--ok);color:var(--ok)}
+.src .ex,.src .kw{font-size:13.5px;color:var(--muted);max-width:65ch;overflow-wrap:anywhere}
+.src .ex b,.src .kw b{font-weight:600;color:var(--ink)}
+.src .links a,.src .ex a{overflow-wrap:anywhere}
+.srcbar{display:flex;flex-direction:column;gap:10px}
+.srcbar label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.group h3{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-top:6px}
+.group h3 .n{font-family:var(--mono);font-size:12.5px;font-weight:400;color:var(--muted)}
+.legend{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted);max-width:65ch}
+.legend b{color:var(--ink);font-weight:600}
+.tag.inst{border-color:var(--ink);font-weight:600}
+.tag.due{font-family:var(--mono);font-size:12.5px;border-color:var(--warn);color:var(--warn)}
+.controls .full{grid-column:1/-1}
+
+/* routine */
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.steps li{position:relative;padding:0 0 16px 18px}
+.steps li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--paper)}
+.steps .when{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.steps .what{font-weight:600}
+.steps p{color:var(--muted);font-size:14.5px;max-width:65ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card ul,.card ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:65ch}
+.fact{border-left:5px solid var(--sun);background:var(--surface);border-radius:0 12px 12px 0;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.fact .big{font-family:var(--display);font-weight:800;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.q{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.q:first-of-type{border-top:0;padding-top:0}
+.q code{font-family:var(--mono);font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:block;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.q .lbl{font-weight:600;font-size:14.5px}
+.q .acts{display:flex;flex-wrap:wrap;gap:8px}
+
+/* translator */
+#trOut{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:120px;max-width:70ch;overflow-wrap:anywhere}
+#trIn{min-height:170px}
+.hint{font-size:13.5px;color:var(--muted)}
+/* job detail */
+.dhead{display:flex;flex-direction:column;gap:8px}
+.dhead h2{font-size:28px;margin:0;overflow-wrap:anywhere}
+.dhead .orig{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.dhead .co{font-weight:600;font-size:17px}
+.dhead .meta{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.dsec{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.dsec ul,.dsec ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:65ch}
+.dsec p{max-width:65ch}
+.dsec .sub{font-weight:600;font-size:14.5px}
+.dsec .links{display:flex;flex-direction:column;gap:8px;font-size:15.5px}
+.dsec .acts{display:flex;flex-wrap:wrap;gap:8px}
+.alert{border-left:5px solid var(--warn);background:var(--warn-soft);border-radius:0 10px 10px 0;padding:9px 12px;font-size:15px;max-width:70ch}
+.alert.good{border-left-color:var(--ok);background:var(--ok-soft)}
+.fields{display:grid;grid-template-columns:1fr;gap:10px}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);min-width:0}
+.fields input{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+.msg{white-space:pre-wrap;font-family:var(--mono);font-size:13.5px;line-height:1.5;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-wrap:anywhere}
+.checks{list-style:none;padding-left:0!important}
+.checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checks input{width:20px;height:20px;margin-top:2px;flex:0 0 auto;accent-color:var(--accent)}
+.job h3 a{color:inherit;text-decoration:none}
+.job h3 a:hover{text-decoration:underline}
+@media (min-width:640px){ .fields{grid-template-columns:1fr 1fr} }
+footer{color:var(--muted);font-size:13px;padding:0 0 40px}
+footer .wrap{border-top:1px solid var(--line);padding-top:14px;max-width:860px}
+@media (min-width:640px){
+  .controls{grid-template-columns:repeat(3,1fr)}
+  .controls .wide{grid-column:auto}
+}
+@media (prefers-reduced-motion:no-preference){
+  .chip,.btn,.seg button{transition:background-color .12s,border-color .12s}
+}
+.tag.fit{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:600}
+.tag.win{border-style:dashed}
+.job .why{font-size:14.5px;color:var(--muted);max-width:65ch}
+.job .why b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <canvas id="tiles" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="kicker">Sociologia · Políticas públicas · Saúde coletiva</span>
+    <h1><span>Radar de</span><br><span>Oportunidades</span></h1>
+    <p class="rule"><b>Base em Brasília.</b> Docência universitária, EAD, consultorias, bolsas e editais. Fora de Brasília, só entra o que é a distância ou remoto.</p>
+  </div>
+</header>
+
+<div class="sweep" role="status"><div class="wrap" id="sweepLine">Carregando a última varredura…</div></div>
+
+<nav class="tabs" aria-label="Seções"><div class="wrap">
+  <a href="#oportunidades" data-tab="oportunidades">Oportunidades</a>
+  <a href="#fontes" data-tab="fontes">Fontes</a>
+  <a href="#rotina" data-tab="rotina">Rotina diária</a>
+  <a href="#tradutor" data-tab="tradutor">Tradutor</a>
+</div></nav>
+
+<main><div class="wrap">
+
+<!-- OPORTUNIDADES -->
+<section class="view" id="view-oportunidades" aria-label="Oportunidades">
+  <div class="chips" id="eligChips" role="group" aria-label="Onde é a oportunidade"></div>
+  <div class="controls">
+    <label>Tipo
+      <select id="fArea">
+        <option value="todas">Todos os tipos</option>
+        <option value="docencia">Docência universitária</option>
+        <option value="ead">EAD e escolas de governo</option>
+        <option value="consultoria">Consultorias</option>
+        <option value="bolsa">Bolsas e pesquisa</option>
+        <option value="servico">Serviço público</option>
+      </select>
+    </label>
+    <label>Vínculo
+      <select id="fTipo">
+        <option value="todos">Todos</option>
+        <option value="efetivo">Concurso efetivo</option>
+        <option value="temporario">Substituto, visitante ou temporário</option>
+        <option value="produto">Consultoria por produto</option>
+        <option value="bolsa">Bolsa</option>
+        <option value="hora">Hora-aula ou GECC</option>
+      </select>
+    </label>
+    <label class="wide">Quando vale
+      <select id="fJanela">
+        <option value="todas">Antes ou depois do retorno à Enap</option>
+        <option value="agora">Vale agora, antes da posse</option>
+        <option value="depois">Continua valendo depois da posse</option>
+      </select>
+    </label>
+    <label class="full">Buscar
+      <input type="search" id="fQ" placeholder="tema, instituição, palavra-chave" autocomplete="off">
+    </label>
+  </div>
+  <div class="row">
+    <div class="seg" role="group" aria-label="Ordem da lista">
+      <button type="button" id="ordNew" aria-pressed="true">Mais recentes</button>
+      <button type="button" id="ordDue" aria-pressed="false">Prazo mais próximo</button>
+    </div>
+    <button type="button" class="chip" id="fNovas" aria-pressed="false">Só as novas</button>
+    <button type="button" class="btn ghost small" id="digestBtn">Gerar compilado</button>
+  </div>
+  <div id="digestBox">
+    <label for="digestText" class="hint">Compilado das oportunidades filtradas, pronto para colar no WhatsApp ou no e-mail.</label>
+    <textarea id="digestText" readonly></textarea>
+    <div class="row"><span class="hint" id="digestMsg"></span><button type="button" class="btn small" id="digestCopy">Copiar texto</button></div>
+  </div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <div id="loadNote" class="notice" hidden></div>
+  <div id="list"><div class="empty">Carregando oportunidades…</div></div>
+</section>
+
+<!-- DETALHE -->
+<section class="view" id="view-detalhe" aria-label="Detalhes da oportunidade">
+  <div id="detail" style="display:flex;flex-direction:column;gap:14px"></div>
+</section>
+
+<!-- FONTES -->
+<section class="view" id="view-fontes" aria-label="Fontes">
+  <h2>Onde o radar procura</h2>
+  <p class="lede">Mapa dos sites que publicam editais, seleções e consultorias na sua área para quem mora em Brasília: universidades, escolas de governo, organismos internacionais, ministérios, institutos e fundações. Endereços conferidos em 01/12/2026.</p>
+  <ul class="legend">
+    <li><b>Automática:</b> listagem lida todo dia pela varredura.</li>
+    <li><b>Busca diária:</b> procurada todo dia por busca na web; a oportunidade entra quando o site deixa ler o edital.</li>
+    <li><b>Manual:</b> o site bloqueia robôs ou publica pouco. Abra o link e confira.</li>
+    <li><b>Cadastro:</b> só chama quem tem perfil ou currículo no sistema. Vale fazer uma vez.</li>
+  </ul>
+  <div class="srcbar">
+    <div class="chips" id="srcChips" role="group" aria-label="Como o radar acompanha cada fonte"></div>
+    <label for="srcQ">Buscar fonte
+      <input type="search" id="srcQ" placeholder="UnB, UNESCO, PNUD, Enap, Ipea, EAD, bolsa" autocomplete="off">
+    </label>
+  </div>
+  <div class="count" id="srcCount" aria-live="polite"></div>
+  <div id="srcGroups"></div>
+  <div class="card" id="srcPending"></div>
+</section>
+
+<!-- ROTINA -->
+<section class="view" id="view-rotina" aria-label="Rotina diária">
+  <h2>Estratégia de busca e compilado diário</h2>
+  <p class="lede">Uma varredura automática cedo, dez minutos de checagem manual e inscrições com folga de prazo.</p>
+
+  <div class="fact">
+    <span class="big">3 de 13</span>
+    <p>Na primeira varredura, em 01/12/2026, das 13 oportunidades da sua área encontradas, só 3 estavam comprovadamente abertas. Edital antigo aparece muito em busca. Por isso o radar só mostra o que conferiu aberto no dia, com prazo ou data de publicação lidos no próprio edital.</p>
+  </div>
+
+  <h3>O dia, no horário de Brasília</h3>
+  <ol class="steps">
+    <li><span class="when">06:40 · automático</span><div class="what">Varredura</div>
+      <p>Leitura das listagens oficiais (UnB, Fiocruz EAD, PNUD, ONU Brasil, Ipea, CNPq, Fiotec, Finatec, CGEE) e buscas na web por concursos e seleções de docentes em Brasília, editais de consultoria da UNESCO, do PNUD e da OPAS, editais nos ministérios, chamadas de EAD e de escolas de governo, e bolsas. Só passam temas de ciências sociais, políticas públicas, saúde coletiva, educação, avaliação e território.</p></li>
+    <li><span class="when">06:50 · automático</span><div class="what">Portão de validação</div>
+      <p>Cada oportunidade só entra se o edital foi lido no dia, está aberto, tem prazo ou data de publicação e é em Brasília ou a distância. Recebe os selos de tipo, vínculo, aderência ao seu perfil e janela do retorno à Enap.</p></li>
+    <li><span class="when">07:00 · automático</span><div class="what">Revalidação e limpeza</div>
+      <p>Toda oportunidade que já estava na base é conferida de novo. Prazo vencido, edital encerrado ou sem prova de que segue aberto: sai.</p></li>
+    <li><span class="when">07:10 · compilado</span><div class="what">Compilado do dia aqui no radar</div>
+      <p>As novas aparecem com o selo Nova. O botão Gerar compilado monta o texto para enviar por WhatsApp ou e-mail.</p></li>
+    <li><span class="when">10 min · manual</span><div class="what">Checagem dos sistemas fechados</div>
+      <p>O roster da UNESCO, o e-Contracting da OPAS e o SIGRH da UnB pedem login. Abra os links da aba Fontes e confira o que é novo.</p></li>
+    <li><span class="when">segunda e quinta · manual</span><div class="what">Cadastros e documentos</div>
+      <p>Lattes atualizado, currículo no modelo da UNESCO e do PNUD, diplomas e comprovantes digitalizados numa pasta só. Consultorias costumam ter prazo de uma a duas semanas: quem já tem tudo pronto se inscreve no mesmo dia.</p></li>
+    <li><span class="when">até 3 dias antes do prazo</span><div class="what">Inscrições</div>
+      <p>Comece pelas de prazo mais próximo e aderência alta. Marque Já me candidatei e anote as datas do cronograma.</p></li>
+    <li><span class="when">segunda-feira</span><div class="what">Revisão da semana</div>
+      <p>Ver o que saiu nos ministérios, conferir resultados das inscrições feitas e cortar as fontes que não renderam nada em um mês.</p></li>
+  </ol>
+
+  <h3>Regras de triagem</h3>
+  <div class="card">
+    <ol>
+      <li><b>Brasília, presencial ou híbrido:</b> entra.</li>
+      <li><b>A distância ou remoto, de qualquer instituição do país ou organismo internacional:</b> entra.</li>
+      <li><b>Presencial fora de Brasília:</b> fica fora. Entorno do DF entra só com aviso de deslocamento.</li>
+      <li><b>Consultoria em projeto de cooperação internacional</b> (UNESCO, PNUD, OPAS, IICA, OEI) executado por órgão público: o Decreto 5.151/2004 veda contratar servidor ativo. Vale só até a posse na Enap, e o contrato precisa terminar antes dela.</li>
+      <li><b>Docência em escola de governo</b> (Enap, Fiocruz EAD e outras): continua possível depois da posse, paga como GECC, com limite de horas por ano.</li>
+      <li><b>Professor substituto ou visitante:</b> a Lei 8.745/1993 só admite servidor quando a acumulação é lícita e há compatibilidade de horários. Confirme com a gestão de pessoas antes de se inscrever.</li>
+      <li><b>Bolsas:</b> cada programa tem regra própria sobre servidor e sobre acúmulo com outra bolsa. Leia o edital.</li>
+    </ol>
+    <p class="hint">Regras gerais, que não substituem a análise do seu caso. Na dúvida, consulte a gestão de pessoas ou um advogado.</p>
+  </div>
+
+  <h3>Buscas prontas</h3>
+  <div class="card" id="queries"></div>
+
+  <h3>Como medir</h3>
+  <div class="card">
+    <ul>
+      <li>Oportunidades novas que servem, por semana e por fonte.</li>
+      <li>Inscrições enviadas no mês.</li>
+      <li>Resultados por fonte. Depois de dois meses, corte as fontes que não renderam nada e dobre o tempo nas que renderam.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TRADUTOR -->
+<section class="view" id="view-tradutor" aria-label="Tradutor">
+  <h2>Tradutor de editais</h2>
+  <p class="lede">Cada oportunidade em outro idioma tem o botão Ler em português, que abre o anúncio inteiro traduzido. Aqui você traduz qualquer outro texto: um termo de referência colado ou a sua carta de apresentação.</p>
+  <div class="controls">
+    <label class="wide" style="grid-column:1/-1">O que fazer
+      <select id="trMode">
+        <option value="auto|pt">Traduzir para português do Brasil</option>
+        <option value="pt|en">Do português para inglês</option>
+        <option value="pt|es">Do português para espanhol</option>
+        <option value="pt|fr">Do português para francês</option>
+      </select>
+    </label>
+  </div>
+  <label for="trIn" class="hint">Texto (até 4.500 caracteres por vez)</label>
+  <textarea id="trIn" placeholder="Cole aqui o edital ou escreva sua mensagem"></textarea>
+  <div class="row">
+    <span class="hint" id="trMsg">A tradução abre no Google Tradutor, em outra aba.</span>
+    <a class="btn" id="trGo" href="https://translate.google.com/?sl=auto&amp;tl=pt&amp;op=translate" target="_blank" rel="noopener noreferrer">Abrir no Google Tradutor ↗</a>
+  </div>
+</section>
+
+</div></main>
+
+<footer><div class="wrap">Cada oportunidade abre no site de origem, onde a inscrição é feita. Fontes lidas todo dia: UnB, Fiocruz EAD, PNUD, ONU Brasil, Ipea, CNPq, Fiotec, Finatec e CGEE, mais buscas diárias em organismos internacionais, ministérios, universidades e escolas de governo listados na aba Fontes. Confirme sempre no edital original o prazo e os requisitos. Suas marcações, listas de conferência, nome e link do Lattes ficam guardados só neste navegador.</div></footer>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+function safeUrl(u){ return (typeof u==="string" && u.indexOf("https://")===0) ? u : null; }
+function str(v){ return (v==null) ? "" : String(v); }
+
+/* ---------- header tiles: quarter-circle azulejos, rotated at random ---------- */
+function drawTiles(){
+  var c=$("tiles"); if(!c) return;
+  var r=c.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
+  if(!r.width) return;
+  c.width=Math.round(r.width*dpr); c.height=Math.round(r.height*dpr);
+  var g=c.getContext("2d"); g.scale(dpr,dpr);
+  var cs=getComputedStyle(document.documentElement);
+  var surf=cs.getPropertyValue("--surface").trim(), acc=cs.getPropertyValue("--accent").trim(), line=cs.getPropertyValue("--line").trim();
+  g.fillStyle=surf; g.fillRect(0,0,r.width,r.height);
+  var s=34, seed=1960;
+  function rnd(){ seed=(seed*1664525+1013904223)%4294967296; return seed/4294967296; }
+  var startX=Math.max(0, r.width - Math.min(r.width*(r.width<640?0.3:0.5), 420));
+  for(var y=0;y<r.height;y+=s){
+    for(var x=Math.floor(startX/s)*s;x<r.width;x+=s){
+      var k=rnd(), rot=Math.floor(rnd()*4);
+      var fade=(x-startX)/(r.width-startX);
+      if(k>fade*1.15) continue;
+      g.save(); g.translate(x+s/2,y+s/2); g.rotate(rot*Math.PI/2); g.translate(-s/2,-s/2);
+      g.strokeStyle=line; g.lineWidth=1; g.strokeRect(.5,.5,s-1,s-1);
+      g.fillStyle=acc; g.beginPath(); g.moveTo(0,0); g.arc(0,0,s-3,0,Math.PI/2); g.closePath(); g.fill();
+      g.restore();
+    }
+  }
+}
+var tileTimer=null;
+function redrawSoon(){ clearTimeout(tileTimer); tileTimer=setTimeout(drawTiles,80); }
+window.addEventListener("resize",redrawSoon);
+try{ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",redrawSoon); }catch(e){}
+try{ new MutationObserver(redrawSoon).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]}); }catch(e){}
+drawTiles();
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(redrawSoon); }
+
+/* ---------- tabs ---------- */
+var TABS=["oportunidades","fontes","rotina","tradutor"];
+var OPEN=null, listScroll=0;
+function showTab(){
+  var h=(location.hash||"").replace("#","");
+  var isOpp=h.indexOf("op-")===0;
+  if(!isOpp && TABS.indexOf(h)<0) h="oportunidades";
+  TABS.forEach(function(t){
+    $("view-"+t).classList.toggle("on",!isOpp && t===h);
+    var a=document.querySelector('nav.tabs a[data-tab="'+t+'"]');
+    if(t===h || (isOpp && t==="oportunidades")) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
+  $("view-detalhe").classList.toggle("on",isOpp);
+  OPEN = isOpp ? h.slice(3) : null;
+  if(isOpp){ renderDetail(); window.scrollTo(0,0); }
+  else if(h==="oportunidades" && listScroll){ var y=listScroll; listScroll=0; setTimeout(function(){ window.scrollTo(0,y); },0); }
+}
+window.addEventListener("hashchange",showTab);
+
+/* ---------- state ---------- */
+var DEFAULT_NAME="Jeferson Martins de Castro";
+var S={ jobs:[], meta:null, marks:{}, checks:{}, profile:{name:DEFAULT_NAME,portfolio:""}, loaded:false, order:"new",
+        f:{elig:"serve", area:"todas", tipo:"todos", janela:"todas", q:"", novas:false},
+        marksRef:null, writing:Promise.resolve() };
+
+var ELIG={
+  bsb:{label:"Brasília", cls:"bsb", card:"e-bsb"},
+  remoto:{label:"A distância · Brasil", cls:"ok", card:"e-ok"},
+  intl:{label:"Remoto · organismo internacional", cls:"ok", card:"e-ok"},
+  entorno:{label:"Entorno do DF · exige deslocamento", cls:"no", card:"e-no"},
+  restrito:{label:"Fora de Brasília", cls:"no", card:"e-no"}
+};
+var MODE={presencial:"Presencial", hibrido:"Híbrido", remoto:"A distância", confirmar:"Modelo a confirmar"};
+var TIPO={efetivo:"Concurso efetivo", temporario:"Substituto ou temporário", produto:"Consultoria por produto", bolsa:"Bolsa", hora:"Hora-aula ou GECC", clt:"Emprego"};
+var AREA={docencia:"Docência universitária", ead:"EAD e escola de governo", consultoria:"Consultoria", bolsa:"Bolsa e pesquisa", servico:"Serviço público"};
+var JANELA={ate_retorno:{label:"Só até a posse na Enap", cls:"no"}, sempre:{label:"Vale também depois da posse", cls:"ok"}, apos_retorno:{label:"Só depois da posse", cls:""}, verificar:{label:"Depende de acumulação lícita", cls:"no"}};
+var FIT={alta:"Aderência alta", media:"Aderência média", baixa:"Aderência baixa"};
+var LANG={en:"inglês", es:"espanhol", fr:"francês", de:"alemão", it:"italiano", pt:"português"};
+
+function today(){ var d=new Date(); return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
+function parseDay(s){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(str(s)); return m? new Date(+m[1],+m[2]-1,+m[3]) : null; }
+function daysAgo(s){ var d=parseDay(s); if(!d) return null; return Math.round((today()-d)/86400000); }
+function daysLeft(s){ var n=daysAgo(s); return n==null? null : -n; }
+function ago(s){ var n=daysAgo(s); if(n==null) return "data de publicação não informada"; if(n<=0) return "publicada hoje"; if(n===1) return "publicada ontem"; return "publicada há "+n+" dias"; }
+function brDate(s){ var d=parseDay(s); if(!d) return ""; return ("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear(); }
+function dueText(j){ var n=daysLeft(j.deadline); if(n==null) return ""; if(n<0) return "Prazo vencido em "+brDate(j.deadline); if(n===0) return "Prazo termina hoje"; if(n===1) return "Prazo termina amanhã"; return "Prazo "+brDate(j.deadline).slice(0,5)+" · faltam "+n+" dias"; }
+function isNew(j){ var n=daysAgo(j.found||j.posted); return n!=null && n<=3; }
+function serves(j){ return j.elig!=="restrito"; }
+function isRemote(j){ return j.elig==="remoto" || j.elig==="intl"; }
+
+function matches(j, withElig){
+  var f=S.f, m=S.marks[j.id];
+  if(withElig!==false){
+    if(f.elig==="serve" && (!serves(j) || m==="d")) return false;
+    if(f.elig==="bsb" && (j.elig!=="bsb" || m==="d")) return false;
+    if(f.elig==="remoto" && (!isRemote(j) || m==="d")) return false;
+    if(f.elig==="restrito" && serves(j)) return false;
+    if(f.elig==="minhas" && m!=="s" && m!=="c") return false;
+  }
+  if(f.area!=="todas" && j.area!==f.area) return false;
+  if(f.tipo!=="todos" && j.contract!==f.tipo) return false;
+  if(f.janela==="agora" && j.window==="apos_retorno") return false;
+  if(f.janela==="depois" && j.window==="ate_retorno") return false;
+  if(f.novas && !isNew(j)) return false;
+  if(f.q){
+    var hay=fold(j.title+" "+j.title_pt+" "+j.company+" "+j.summary_pt+" "+j.why+" "+j.location+" "+j.source+" "+(AREA[j.area]||"")+" "+(TIPO[j.contract]||""));
+    var parts=fold(f.q).split(/\s+/);
+    for(var i=0;i<parts.length;i++){ if(parts[i] && hay.indexOf(parts[i])<0) return false; }
+  }
+  return true;
+}
+function sorted(list){
+  return list.slice().sort(function(a,b){
+    if(S.order==="due"){
+      var x=daysLeft(a.deadline), y=daysLeft(b.deadline);
+      if(x==null && y!=null) return 1; if(y==null && x!=null) return -1;
+      if(x!=null && y!=null && x!==y) return x-y;
+    }
+    var da=str(a.posted||a.found), dbb=str(b.posted||b.found);
+    if(da===dbb) return str(a.title_pt).localeCompare(str(b.title_pt));
+    if(!da) return 1; if(!dbb) return -1;
+    return da<dbb?1:-1;
+  });
+}
+
+/* ---------- render: chips ---------- */
+var CHIPS=[["serve","Servem para mim"],["bsb","Em Brasília"],["remoto","A distância"],["minhas","Salvas e inscrições"],["restrito","Fora de Brasília"]];
+function renderChips(){
+  var box=$("eligChips"); box.textContent="";
+  CHIPS.forEach(function(c){
+    var keep=S.f.elig; S.f.elig=c[0];
+    var n=S.jobs.filter(function(j){ return matches(j); }).length;
+    S.f.elig=keep;
+    var b=el("button","chip"); b.type="button"; b.id="chip-"+c[0];
+    b.setAttribute("aria-pressed", String(S.f.elig===c[0]));
+    b.appendChild(el("span",null,c[1])); b.appendChild(el("span","n",String(n)));
+    b.addEventListener("click",function(){ S.f.elig=c[0]; render(); });
+    box.appendChild(b);
+  });
+}
+
+/* ---------- render: list ---------- */
+function tagsFor(j,full){
+  var e=ELIG[j.elig]||ELIG.restrito, tags=el("div","tags");
+  tags.appendChild(el("span","tag "+e.cls,e.label));
+  if(j.deadline && parseDay(j.deadline)) tags.appendChild(el("span","tag due",dueText(j)));
+  if(AREA[j.area]) tags.appendChild(el("span","tag inst",AREA[j.area]));
+  if(TIPO[j.contract]) tags.appendChild(el("span","tag",TIPO[j.contract]));
+  if(FIT[j.fit]) tags.appendChild(el("span","tag fit",FIT[j.fit]));
+  var w=JANELA[j.window]; if(w) tags.appendChild(el("span","tag win "+w.cls,w.label));
+  if(j.elig==="bsb" && MODE[j.mode]) tags.appendChild(el("span","tag",MODE[j.mode]));
+  if(j.pay) tags.appendChild(el("span","tag pay",j.pay));
+  if(j.lang && j.lang!=="pt" && LANG[j.lang]) tags.appendChild(el("span","tag","Edital em "+LANG[j.lang]));
+  return tags;
+}
+function jobCard(j){
+  var e=ELIG[j.elig]||ELIG.restrito, m=S.marks[j.id];
+  var card=el("article","job "+e.card+(m==="c"||m==="d"?" done":""));
+  var head=el("div","head"), tbox=el("div");
+  var main=j.title_pt||j.title, other=j.title;
+  var h3=el("h3"), ta=el("a",null,main); ta.href="#op-"+j.id;
+  ta.addEventListener("click",function(){ listScroll=window.scrollY; });
+  h3.appendChild(ta); tbox.appendChild(h3);
+  if(other && other!==main) tbox.appendChild(el("div","orig",other));
+  head.appendChild(tbox);
+  if(isNew(j)) head.appendChild(el("span","new","Nova"));
+  card.appendChild(head);
+  card.appendChild(el("div","co",j.company||"Instituição não informada"));
+  card.appendChild(tagsFor(j));
+  if(j.summary_pt) card.appendChild(el("p","sum",j.summary_pt));
+  if(j.why){ var w=el("p","why"); w.appendChild(el("b",null,"Por que combina: ")); w.appendChild(document.createTextNode(j.why)); card.appendChild(w); }
+  if(j.note) card.appendChild(el("p","note",j.note));
+  var loc=j.location? j.location+" · " : "";
+  card.appendChild(el("div","meta",loc+(j.source||"fonte não informada")+" · "+ago(j.posted)));
+  var acts=el("div","acts"), u=safeUrl(j.url);
+  var dl=el("a","btn small","Detalhes e como se inscrever"); dl.href="#op-"+j.id;
+  dl.addEventListener("click",function(){ listScroll=window.scrollY; });
+  acts.appendChild(dl);
+  if(u){ var a=el("a","btn ghost small","Abrir edital ↗"); a.href=u; a.target="_blank"; a.rel="noopener noreferrer"; acts.appendChild(a); }
+  [["s","Salvar","Salva"],["c","Já me inscrevi","Inscrição enviada"],["d","Descartar","Descartada"]].forEach(function(x){
+    var b=el("button","btn ghost small", m===x[0]? x[2] : x[1]); b.type="button";
+    b.setAttribute("aria-pressed", String(m===x[0]));
+    b.addEventListener("click",function(){ setMark(j.id, m===x[0]? null : x[0]); });
+    acts.appendChild(b);
+  });
+  card.appendChild(acts);
+  return card;
+}
+function currentList(){ return sorted(S.jobs.filter(function(j){ return matches(j); })); }
+function render(){ renderList(); if(OPEN) renderDetail(); }
+function renderList(){
+  renderChips();
+  var list=$("list"); list.textContent="";
+  var rows=currentList();
+  if(!S.loaded){ list.appendChild(el("div","empty","Carregando oportunidades…")); $("count").textContent=""; return; }
+  if(!S.jobs.length){
+    list.appendChild(el("div","empty","Ainda não há oportunidades abertas na base. Elas aparecem aqui depois da próxima varredura."));
+    $("count").textContent=""; return;
+  }
+  $("count").textContent=rows.length+(rows.length===1?" oportunidade":" oportunidades")+" nesta lista · "+(S.order==="due"?"prazo mais próximo primeiro":"mais recentes primeiro");
+  if(!rows.length){ list.appendChild(el("div","empty","Nenhuma oportunidade com esses filtros. Limpe a busca ou troque o tipo.")); }
+  var frag=document.createDocumentFragment();
+  rows.forEach(function(j){ frag.appendChild(jobCard(j)); });
+  list.appendChild(frag);
+  if($("digestBox").classList.contains("on")) $("digestText").value=buildDigest();
+}
+function renderSweep(){
+  var box=$("sweepLine"); box.textContent="";
+  var m=S.meta;
+  if(!m){ box.textContent = S.loaded ? "Nenhuma varredura registrada ainda." : "Carregando a última varredura…"; return; }
+  function part(label,val){ var s=el("span"); s.appendChild(document.createTextNode(label+" ")); s.appendChild(el("b",null,val)); box.appendChild(s); }
+  if(m.date) part("Última varredura", brDate(m.date));
+  if(m.scanned!=null) part("Editais lidos", String(m.scanned));
+  if(m.sources!=null) part("Fontes", String(m.sources));
+  if(S.jobs.length) part("Abertas e servem", String(S.jobs.filter(serves).length));
+}
+
+/* ---------- digest ---------- */
+function buildDigest(){
+  var rows=currentList(), out=[];
+  var d=(S.meta && S.meta.date)? brDate(S.meta.date) : brDate(new Date().toISOString());
+  out.push("RADAR DE OPORTUNIDADES · "+d);
+  out.push(rows.length+" oportunidades abertas para quem mora em Brasília");
+  [["docencia","DOCÊNCIA UNIVERSITÁRIA"],["ead","EAD E ESCOLAS DE GOVERNO"],["consultoria","CONSULTORIAS"],["bolsa","BOLSAS E PESQUISA"],["servico","SERVIÇO PÚBLICO"]].forEach(function(g){
+    var part=rows.filter(function(j){ return j.area===g[0]; });
+    if(!part.length) return;
+    out.push(""); out.push(g[1]);
+    part.forEach(function(j){
+      var line="• "+(j.title_pt||j.title)+" · "+(j.company||"instituição não informada");
+      if(j.deadline && parseDay(j.deadline)) line+=" · prazo "+brDate(j.deadline);
+      if(j.pay) line+=" · "+j.pay;
+      if(JANELA[j.window]){ var wl=JANELA[j.window].label; line+=" · "+wl.charAt(0).toLowerCase()+wl.slice(1); }
+      out.push(line);
+      var u=safeUrl(j.url); if(u) out.push("  "+u);
+    });
+  });
+  return out.join("\n");
+}
+$("digestBtn").addEventListener("click",function(){
+  var box=$("digestBox"), on=!box.classList.contains("on");
+  box.classList.toggle("on",on);
+  this.textContent= on? "Fechar compilado" : "Gerar compilado";
+  if(on){ $("digestText").value=buildDigest(); $("digestMsg").textContent=""; }
+});
+$("digestCopy").addEventListener("click",function(){
+  var t=$("digestText"), msg=$("digestMsg");
+  function fallback(){ t.focus(); t.select(); msg.textContent="Texto selecionado. Use copiar no teclado."; }
+  try{ navigator.clipboard.writeText(t.value).then(function(){ msg.textContent="Copiado."; }, fallback); }catch(e){ fallback(); }
+});
+
+/* ---------- filters ---------- */
+$("fArea").addEventListener("change",function(){ S.f.area=this.value; render(); });
+$("fTipo").addEventListener("change",function(){ S.f.tipo=this.value; render(); });
+$("fJanela").addEventListener("change",function(){ S.f.janela=this.value; render(); });
+var qTimer=null;
+$("fQ").addEventListener("input",function(){ var v=this.value; clearTimeout(qTimer); qTimer=setTimeout(function(){ S.f.q=v.trim(); render(); },160); });
+$("fNovas").addEventListener("click",function(){ S.f.novas=!S.f.novas; this.setAttribute("aria-pressed",String(S.f.novas)); render(); });
+function setOrder(o){ S.order=o; $("ordNew").setAttribute("aria-pressed",String(o==="new")); $("ordDue").setAttribute("aria-pressed",String(o==="due")); render(); }
+$("ordNew").addEventListener("click",function(){ setOrder("new"); });
+$("ordDue").addEventListener("click",function(){ setOrder("due"); });
+
+/* ---------- detail ---------- */
+function strList(v,max){ if(!Array.isArray(v)) return []; return v.map(str).filter(Boolean).slice(0,max); }
+function cleanState(d){
+  d=d||{}; var m={},k={},p={name:DEFAULT_NAME,portfolio:""};
+  if(d.m && typeof d.m==="object") Object.keys(d.m).forEach(function(x){ if(["s","c","d"].indexOf(d.m[x])>=0) m[x]=d.m[x]; });
+  if(d.k && typeof d.k==="object") Object.keys(d.k).forEach(function(x){ if(Array.isArray(d.k[x])) k[x]=d.k[x].slice(0,12).map(Boolean); });
+  if(d.p && typeof d.p==="object"){ if(d.p.name!=null) p.name=str(d.p.name).slice(0,80); p.portfolio=str(d.p.portfolio).slice(0,200); }
+  S.marks=m; S.checks=k; S.profile=p;
+}
+function ext(text,href){ var a=el("a",null,text+" ↗"); a.href=href; a.target="_blank"; a.rel="noopener noreferrer"; return a; }
+function listOf(items,ordered,cls){ var u=el(ordered?"ol":"ul",cls); items.forEach(function(t){ u.appendChild(el("li",null,t)); }); return u; }
+function sec(title){ var s=el("div","dsec"); s.appendChild(el("h3",null,title)); return s; }
+function jobLang(j){ return (j.lang==="en"||j.lang==="es") ? j.lang : "pt"; }
+function buildMessage(j){
+  var lang=jobLang(j), co=j.company, t=j.title_pt||j.title;
+  var PH={ en:["[Your name]","[Lattes or CV link]","[One or two lines linking your most relevant experience to the terms of reference.]"],
+           es:["[Tu nombre]","[enlace del currículo]","[Una o dos líneas que conecten tu experiencia más relevante con los términos de referencia.]"],
+           pt:["[Seu nome]","[link do Lattes]","[Uma ou duas linhas ligando sua experiência mais relevante ao objeto do edital.]"] }[lang];
+  var n=S.profile.name.trim()||PH[0], pf=S.profile.portfolio.trim()||PH[1];
+  var LINE={
+    pt:{docencia:"Sou professor voluntário na Universidade de Brasília e pesquiso políticas públicas, saúde coletiva e território.",
+        ead:"Tenho experiência em docência no ensino superior e em projetos de formação, com foco em políticas públicas e saúde coletiva.",
+        consultoria:"Atuo em pesquisa aplicada e inteligência territorial na Fiocruz Brasília e já trabalhei em projeto de cooperação com a UNESCO e na gestão pública de saúde.",
+        bolsa:"Desenvolvo pesquisa aplicada em políticas públicas, saúde coletiva e território na Fiocruz Brasília.",
+        servico:"Sou servidor da carreira de Técnico em Assuntos Educacionais, com experiência em pesquisa aplicada e políticas públicas."},
+    en:"I work in applied research and territorial intelligence at Fiocruz Brasília (Oswaldo Cruz Foundation) and have previously worked on a UNESCO cooperation project and in public health management.",
+    es:"Trabajo en investigación aplicada e inteligencia territorial en la Fiocruz Brasilia y he participado en un proyecto de cooperación con la UNESCO y en la gestión pública de salud."
+  };
+  if(lang==="en") return "Dear "+(co? co+" ":"")+"selection team,\n\nMy name is "+n+". I am a sociologist with an MA and a PhD from the University of Brasília, based in Brasília, Brazil (UTC−3), and I would like to apply for "+t+".\n\n"+LINE.en+"\n\n"+PH[2]+"\n\nCV: "+pf+"\n\nI am available for a short interview at your convenience.\n\nKind regards,\n"+n;
+  if(lang==="es") return "Estimado equipo"+(co? " de "+co:"")+":\n\nMi nombre es "+n+". Soy sociólogo, con maestría y doctorado por la Universidad de Brasilia, y vivo en Brasilia, Brasil (UTC−3). Me postulo a "+t+".\n\n"+LINE.es+"\n\n"+PH[2]+"\n\nCurrículo: "+pf+"\n\nQuedo a disposición para una entrevista.\n\nSaludos cordiales,\n"+n;
+  var close={docencia:"Coloco-me à disposição para a prova didática e para enviar plano de ensino e comprovantes.",
+             ead:"Coloco-me à disposição para a formação inicial e para enviar comprovantes de experiência em EAD.",
+             consultoria:"Coloco-me à disposição para entrevista e para detalhar a proposta metodológica e o cronograma dos produtos.",
+             bolsa:"Coloco-me à disposição para entrevista e para apresentar o plano de trabalho.",
+             servico:"Coloco-me à disposição para entrevista."}[j.area]||"Coloco-me à disposição para entrevista.";
+  return "Prezada equipe de seleção"+(co? " ("+co+")":"")+",\n\nSou "+n+", sociólogo, mestre e doutor pela Universidade de Brasília, e moro em Brasília. Escrevo para manifestar interesse em: "+t+".\n\n"+(LINE.pt[j.area]||LINE.pt.consultoria)+"\n\n"+PH[2]+"\n\nCurrículo Lattes: "+pf+"\n\n"+close+"\n\nAtenciosamente,\n"+n;
+}
+function checkItems(j){
+  return [
+    "Li o edital inteiro e confirmei prazo, requisitos e forma de inscrição",
+    j.window==="ate_retorno" ? "Conferi que o contrato termina antes da minha posse na Enap" : (j.window==="verificar" ? "Confirmei com a gestão de pessoas se a acumulação é permitida" : "Conferi se o edital aceita servidor público e quem tem outra bolsa"),
+    j.area==="consultoria" ? "Currículo no modelo pedido pelo organismo, atualizado" : "Lattes atualizado nos últimos 30 dias",
+    "Diplomas, comprovantes e documentos pessoais digitalizados em PDF",
+    j.area==="consultoria" ? "Carta de interesse e proposta técnica (e de preço, se pedida) revisadas" : (j.area==="docencia" ? "Plano de aula e memorial prontos" : "Carta de apresentação revisada"),
+    "Inscrição enviada e comprovante salvo",
+    "Marquei Já me inscrevi e anotei as datas do cronograma"
+  ];
+}
+function renderDetail(){
+  var box=$("detail"); if(!box) return;
+  box.textContent="";
+  var back=el("a","btn ghost small","← Voltar para as oportunidades"); back.href="#oportunidades"; back.style.alignSelf="flex-start"; box.appendChild(back);
+  if(!S.loaded){ box.appendChild(el("div","empty","Carregando…")); return; }
+  var j=null; for(var i=0;i<S.jobs.length;i++){ if(S.jobs[i].id===OPEN){ j=S.jobs[i]; break; } }
+  if(!j){ box.appendChild(el("div","empty","Esta oportunidade não está mais na base. O prazo pode ter vencido ou o edital ter sido encerrado.")); return; }
+  var m=S.marks[j.id], u=safeUrl(j.url), foreign=j.lang && j.lang!=="pt", lname=LANG[j.lang]||"inglês", n=daysAgo(j.posted), left=daysLeft(j.deadline);
+  var tr= u ? "https://translate.google.com/translate?sl=auto&tl=pt&u="+encodeURIComponent(u) : null;
+
+  var hd=el("div","dhead");
+  hd.appendChild(el("h2",null,j.title_pt||j.title));
+  if(j.title && j.title!==j.title_pt) hd.appendChild(el("div","orig",j.title));
+  hd.appendChild(el("div","co",j.company||"Instituição não informada"));
+  hd.appendChild(tagsFor(j,true));
+  hd.appendChild(el("div","meta",(j.location? j.location+" · ":"")+(j.source||"fonte não informada")+" · "+ago(j.posted)+(j.checked? " · conferida aberta em "+brDate(j.checked):"")));
+  var ha=el("div","acts"); ha.style.display="flex"; ha.style.flexWrap="wrap"; ha.style.gap="8px";
+  if(u){ var o=el("a","btn","Abrir edital original ↗"); o.href=u; o.target="_blank"; o.rel="noopener noreferrer"; ha.appendChild(o); }
+  if(tr && foreign){ var t2=el("a","btn ghost","Ler em português ↗"); t2.href=tr; t2.target="_blank"; t2.rel="noopener noreferrer"; ha.appendChild(t2); }
+  [["s","Salvar","Salva"],["c","Já me inscrevi","Inscrição enviada"]].forEach(function(x){
+    var b=el("button","btn ghost", m===x[0]? x[2] : x[1]); b.type="button"; b.setAttribute("aria-pressed",String(m===x[0]));
+    b.addEventListener("click",function(){ setMark(j.id, m===x[0]? null : x[0]); });
+    ha.appendChild(b);
+  });
+  hd.appendChild(ha); box.appendChild(hd);
+
+  /* alerts */
+  if(j.window==="ate_retorno") box.appendChild(el("div","alert","Consultoria em projeto de cooperação internacional: o Decreto 5.151/2004 veda contratar servidor ativo. Só vale se o contrato terminar antes da sua posse na Enap."));
+  else if(j.window==="verificar") box.appendChild(el("div","alert","Depois da posse, só é possível se a acumulação com o cargo de ATE for lícita e houver compatibilidade de horários. Confirme com a gestão de pessoas antes de se inscrever."));
+  else if(j.window==="apos_retorno") box.appendChild(el("div","alert","Só para servidor. Passa a valer depois da sua posse na Enap."));
+  else box.appendChild(el("div","alert good","Continua possível depois da posse na Enap, respeitados os limites de horas e de acúmulo de bolsa."));
+  if(j.elig==="entorno") box.appendChild(el("div","alert","Fica no entorno do DF: considere o tempo de deslocamento antes de se inscrever."));
+  if(left!=null && left>=0 && left<=3) box.appendChild(el("div","alert","Prazo termina em "+brDate(j.deadline)+". Inscreva-se hoje."));
+  else if(left!=null && left>=0) box.appendChild(el("div","alert good","Prazo de inscrição: "+brDate(j.deadline)+"."));
+  if(left==null && n==null) box.appendChild(el("div","alert","Sem prazo nem data de publicação confirmados. Veja no edital se continua aberto."));
+
+  /* about */
+  var s1=sec("O que o edital pede");
+  if(j.summary_pt) s1.appendChild(el("p",null,j.summary_pt));
+  if(j.why){ s1.appendChild(el("div","sub","Por que combina com você")); s1.appendChild(el("p",null,j.why)); }
+  if(j.reqs.length){ s1.appendChild(el("div","sub","Requisitos principais")); s1.appendChild(listOf(j.reqs)); }
+  else s1.appendChild(el("p","hint","Os requisitos completos estão no edital original."+(foreign? " Use Ler em português para ver tudo traduzido.":"")));
+  if(j.tools.length){ s1.appendChild(el("div","sub","Documentos a separar")); s1.appendChild(listOf(j.tools)); }
+  if(j.work_lang) s1.appendChild(el("p",null,"Idioma no trabalho: "+j.work_lang+"."));
+  if(j.note) s1.appendChild(el("p","note",j.note));
+  box.appendChild(s1);
+
+  /* how to apply */
+  var s2=sec("Como se inscrever"), steps=[];
+  if(j.next) steps.push("Próximo passo: "+j.next);
+  if(j.apply) steps.push("O edital pede: "+j.apply);
+  if(/unesco/i.test(j.source+" "+j.company)) steps.push("A UNESCO só aceita candidatura pelo roster de consultores, com currículo cadastrado no sistema. Faça o cadastro antes do prazo.");
+  else if(/pnud|undp/i.test(j.source+" "+j.company)) steps.push("No PNUD, baixe o termo de referência no portal de parceiros e siga o envio indicado nele (em geral, e-mail ou sistema próprio, com currículo e proposta). Na data final, o prazo costuma fechar às 17h de Brasília.");
+  else if(/opas|paho/i.test(j.source+" "+j.company)) steps.push("A OPAS recebe candidaturas pelo próprio sistema de vagas, com perfil cadastrado.");
+  else if(j.area==="docencia") steps.push("Concursos e seleções de docentes costumam ter inscrição em sistema da universidade, taxa (com pedido de isenção em prazo próprio), prova escrita ou didática e prova de títulos. Anote todas as datas do cronograma.");
+  else if(j.area==="ead") steps.push("Seleções de EAD costumam pedir formulário on-line, Lattes e comprovantes de experiência em ensino a distância. Algumas têm formação inicial obrigatória.");
+  else if(j.area==="bolsa") steps.push("Bolsas pedem inscrição no sistema da instituição, com Lattes e, em geral, plano de trabalho ligado ao projeto.");
+  steps.push("Confirme no edital: prazo e horário de fechamento, se aceita servidor público e se a bolsa ou o contrato acumula com o que você já tem.");
+  steps.push("Escolha três requisitos que você atende e ligue cada um a uma experiência concreta: Fiocruz Brasília (PICAPS), UNESCO e Secretaria Nacional de Juventude, IGESDF, docência na UnB.");
+  steps.push("Prepare currículo e material de apoio conforme as orientações abaixo.");
+  steps.push("Volte aqui e marque Já me inscrevi. Anote a data do resultado e dos recursos.");
+  s2.appendChild(listOf(steps,true));
+  box.appendChild(s2);
+
+  /* resume */
+  var s3=sec(j.area==="consultoria"? "Currículo para esta consultoria" : "Lattes e currículo"), cv=[];
+  if(j.area==="consultoria"){
+    cv.push(foreign? "Em "+lname+", no modelo do organismo quando houver (no PNUD, o formulário P11 ou o modelo do termo de referência)." : "No modelo pedido pelo organismo. Sem modelo, use duas a três páginas, em ordem cronológica inversa.");
+    cv.push("Para cada experiência, cite os produtos entregues e o contratante: é isso que a banca pontua.");
+    cv.push("Some os anos de experiência em cada tema pedido no termo de referência, que costumam ser critério eliminatório.");
+    cv.push("Inclua as publicações e relatórios técnicos ligados ao tema.");
+  } else {
+    cv.push("Lattes atualizado, com produção dos últimos cinco anos, disciplinas ministradas (inclusive como professor voluntário) e orientações.");
+    cv.push("Diplomas de mestrado (2016) e doutorado (2022) digitalizados; a prova de títulos só conta o que tem comprovante.");
+    if(j.area==="docencia") cv.push("Monte a tabela de pontuação do edital e junte os comprovantes na mesma ordem.");
+    if(j.area==="ead") cv.push("Destaque experiência com ambiente virtual de aprendizagem, tutoria ou produção de material didático.");
+    if(j.area==="bolsa") cv.push("Destaque projetos de pesquisa e relatórios técnicos no tema da chamada.");
+  }
+  cv.push("Não exagere o domínio de estatística: destaque análise qualitativa, avaliação de políticas, território e integração de dados.");
+  s3.appendChild(listOf(cv)); box.appendChild(s3);
+
+  /* support material */
+  var s4=sec("Material de apoio"), pf=[];
+  if(j.area==="docencia"){
+    pf.push("Plano de aula para a prova didática, com objetivos, roteiro de 50 minutos e bibliografia.");
+    pf.push("Memorial ou plano de trabalho, quando pedido, ligando ensino, pesquisa e extensão.");
+    pf.push("Ensaie a aula com cronômetro: estourar o tempo tira pontos.");
+  } else if(j.area==="ead"){
+    pf.push("Um plano de unidade ou de disciplina a distância, com atividades e avaliação.");
+    pf.push("Exemplos de material didático que você produziu, se houver.");
+  } else if(j.area==="consultoria"){
+    pf.push("Carta de interesse de uma página, ligando sua experiência a cada produto do termo de referência.");
+    pf.push("Nota metodológica curta: abordagem, fontes, técnicas qualitativas e cronograma dos produtos.");
+    pf.push("Proposta de preço por produto, quando pedida, coerente com o valor de mercado e com o teto do edital.");
+    pf.push("Duas ou três referências profissionais com contato.");
+  } else if(j.area==="bolsa"){
+    pf.push("Plano de trabalho de duas a três páginas, alinhado ao projeto da chamada.");
+    pf.push("Resumo de uma pesquisa sua no mesmo tema.");
+  } else {
+    pf.push("Currículo do SouGov atualizado e uma carta curta sobre o que você entrega na área.");
+  }
+  s4.appendChild(listOf(pf)); box.appendChild(s4);
+
+  /* message */
+  var mlang=jobLang(j), s5=sec("Carta de apresentação em "+LANG[mlang]);
+  s5.appendChild(el("p","hint","Confira seu nome e o link do Lattes. O texto se ajusta a esta oportunidade. Troque o trecho entre colchetes pela sua experiência mais relevante."));
+  var fl=el("div","fields");
+  function field(id,label,val,ph,max){ var l=el("label",null,label), inp=el("input"); inp.type="text"; inp.id=id; inp.value=val; inp.placeholder=ph; inp.maxLength=max; inp.autocomplete="off"; l.appendChild(inp); fl.appendChild(l); return inp; }
+  var fn=field("pfName","Seu nome",S.profile.name,"Nome e sobrenome",80), fp=field("pfLink","Link do Lattes ou do currículo",S.profile.portfolio,"http://lattes.cnpq.br/…",200);
+  s5.appendChild(fl);
+  var msg=el("div","msg",buildMessage(j)); msg.id="msgOut"; s5.appendChild(msg);
+  function upd(){ S.profile={name:fn.value,portfolio:fp.value}; msg.textContent=buildMessage(j); }
+  fn.addEventListener("input",upd); fp.addEventListener("input",upd);
+  fn.addEventListener("change",persist); fp.addEventListener("change",persist);
+  var ma=el("div","acts"), cb=el("button","btn small","Copiar carta"), cm=el("span","hint",""); cb.type="button"; cb.id="msgCopy";
+  cb.addEventListener("click",function(){
+    try{ navigator.clipboard.writeText(msg.textContent).then(function(){ cm.textContent="Copiada."; },function(){ cm.textContent="Selecione o texto e copie pelo teclado."; }); }
+    catch(err){ cm.textContent="Selecione o texto e copie pelo teclado."; }
+  });
+  ma.appendChild(cb); ma.appendChild(cm); s5.appendChild(ma);
+  box.appendChild(s5);
+
+  /* checklist */
+  var s6=sec("Pronto para enviar?"), items=checkItems(j), cur=(S.checks[j.id]||[]).slice(), cl=el("ul","checks");
+  items.forEach(function(text,ix){
+    var li=el("li"), lab=el("label"), c=el("input"); c.type="checkbox"; c.id="chk-"+ix; c.checked=!!cur[ix];
+    c.addEventListener("change",function(){
+      var next={}; Object.keys(S.checks).forEach(function(k){ next[k]=S.checks[k]; });
+      var arr=items.map(function(_,q){ return !!(S.checks[j.id]||[])[q]; }); arr[ix]=c.checked;
+      next[j.id]=arr; S.checks=next; persist();
+    });
+    lab.appendChild(c); lab.appendChild(el("span",null,text)); li.appendChild(lab); cl.appendChild(li);
+  });
+  s6.appendChild(cl); box.appendChild(s6);
+
+  /* links */
+  var s7=sec("Links desta oportunidade"), lk=el("div","links");
+  if(u) lk.appendChild(ext("Edital original",u));
+  if(tr && foreign) lk.appendChild(ext("Edital traduzido para o português",tr));
+  if(j.company){
+    lk.appendChild(ext("Pesquisar a instituição "+j.company,"https://www.google.com/search?q="+encodeURIComponent(j.company)));
+    lk.appendChild(ext("Outros editais desta instituição","https://www.google.com/search?q="+encodeURIComponent(j.company+" edital seleção")+"&tbs=qdr:m"));
+  }
+  lk.appendChild(ext("Seu Lattes (atualizar)","https://wwws.cnpq.br/cvlattesweb/"));
+  s7.appendChild(lk);
+  if(!window.claude){
+    var sa=el("div","acts"), sb=el("button","btn ghost small","Copiar link desta página"), sm=el("span","hint",""); sb.type="button";
+    sb.addEventListener("click",function(){
+      try{ navigator.clipboard.writeText(location.href).then(function(){ sm.textContent="Link copiado."; },function(){ sm.textContent=location.href; }); }
+      catch(err){ sm.textContent=location.href; }
+    });
+    sa.appendChild(sb); sa.appendChild(sm); s7.appendChild(sa);
+  }
+  box.appendChild(s7);
+}
+
+/* ---------- marks, checklists and profile ---------- */
+var SKEY="radar-oportunidades-estado";
+function loadState(){ try{ cleanState(JSON.parse(localStorage.getItem(SKEY)||"{}")); }catch(e){ cleanState({}); } }
+function persist(){
+  var body={m:S.marks,k:S.checks,p:S.profile};
+  try{ localStorage.setItem(SKEY,JSON.stringify(body)); }catch(e){}
+  if(S.marksRef){ S.writing=S.writing.then(function(){ return S.marksRef.set(body); }).catch(function(){ S.marksRef=null; }); }
+}
+function setMark(id,val){
+  var next={}; Object.keys(S.marks).forEach(function(k){ next[k]=S.marks[k]; });
+  if(val) next[id]=val; else delete next[id];
+  S.marks=next; render(); persist();
+}
+
+/* ---------- data ---------- */
+function normJob(id,d){
+  d=d||{};
+  return { id:id, sector:str(d.sector), title:str(d.title), title_pt:str(d.title_pt), company:str(d.company), source:str(d.source), url:str(d.url),
+    location:str(d.location), elig:str(d.elig)||"restrito", mode:str(d.mode), contract:str(d.contract), area:str(d.area), window:str(d.window), fit:str(d.fit),
+    lang:str(d.lang), pay:str(d.pay), posted:str(d.posted), found:str(d.found), checked:str(d.checked), summary_pt:str(d.summary_pt), why:str(d.why), note:str(d.note),
+    reqs:strList(d.reqs,8), tools:strList(d.tools,10), work_lang:str(d.work_lang), apply:str(d.apply), next:str(d.next), deadline:str(d.deadline) };
+}
+function loaded(list,meta){
+  S.jobs=list; S.meta=meta; S.loaded=true; $("loadNote").hidden=true; render(); renderSweep();
+}
+function failed(text){ S.loaded=true; render(); renderSweep(); var n=$("loadNote"); n.hidden=false; n.textContent=text; }
+function bootJson(){
+  fetch("oportunidades.json?t="+Date.now(),{cache:"no-store"}).then(function(r){
+    if(!r.ok) throw new Error("http "+r.status);
+    return r.json();
+  }).then(function(d){
+    var list=Array.isArray(d && d.opps)? d.opps : [];
+    loaded(list.map(function(j,i){ return normJob(str(j && j.id)||("o"+i), j); }), (d && d.meta && typeof d.meta==="object")? d.meta : null);
+  }).catch(function(){ failed("Não foi possível carregar as oportunidades agora. Verifique a conexão e recarregue a página."); });
+}
+function bootDb(use){
+  var timer=setTimeout(function(){ if(!S.loaded){ var n=$("loadNote"); n.hidden=false; n.textContent="As oportunidades ainda não chegaram. A página continua tentando; verifique a conexão."; } },10000);
+  use("db").then(function(db){
+    if(!db){ clearTimeout(timer); failed("Não foi possível abrir a base nesta visita. Entre na sua conta do Claude e abra a página de novo."); return; }
+    var meta=null, list=null;
+    db.collection("opps").onSnapshot(function(snap){
+      list=snap.docs.map(function(d){ return normJob(d.id,d.data()); });
+      if(!snap.metadata || !snap.metadata.fromCache) clearTimeout(timer);
+      loaded(list,meta);
+    },function(){ clearTimeout(timer); failed("A base ficou indisponível. Abra a página de novo em alguns minutos."); });
+    db.doc("meta/sweep").onSnapshot(function(s){ meta = s.exists ? s.data() : null; S.meta=meta; renderSweep(); },function(){});
+    use("user").then(function(user){ return user ? user.id() : null; }).then(function(uid){
+      if(!uid) return;
+      S.marksRef=db.doc("data/users/"+uid+"/marks");
+      return S.marksRef.get().then(function(s){ if(s.exists){ cleanState(s.data()); render(); } });
+    }).catch(function(){});
+  }).catch(function(){ clearTimeout(timer); failed("Não foi possível abrir a base nesta visita."); });
+}
+function boot(){
+  loadState();
+  var use=(window.claude && typeof window.claude.use==="function") ? window.claude.use.bind(window.claude) : null;
+  if(use) bootDb(use); else bootJson();
+  initTranslator();
+}
+
+/* ---------- translator (opens Google Tradutor) ---------- */
+function initTranslator(){
+  var go=$("trGo"), msg=$("trMsg"), inp=$("trIn"), mode=$("trMode"), base="A tradução abre no Google Tradutor, em outra aba.";
+  function upd(){
+    var p=mode.value.split("|"), t=inp.value.trim(), long=t.length>4500;
+    if(long) t=t.slice(0,4500);
+    go.href="https://translate.google.com/?sl="+p[0]+"&tl="+p[1]+"&op=translate"+(t? "&text="+encodeURIComponent(t) : "");
+    msg.textContent= long ? "Texto longo: só os primeiros 4.500 caracteres vão para o tradutor. Envie o resto em seguida." : base;
+  }
+  inp.addEventListener("input",upd); mode.addEventListener("change",upd); upd();
+}
+
+/* ---------- sources directory ---------- */
+var SOURCES=[{"group": "Docência universitária · Brasília e entorno", "items": [{"n": "UnB · concursos docentes", "how": "auto", "d": "Efetivos e seleções simplificadas. Os editais unificados de substituto e de visitante formam cadastro de reserva; as unidades publicam editais complementares por área, como Sociologia e Saúde Coletiva na Ceilândia. A inscrição é pelo SIGRH.", "l": [["Temporários 2026", "https://concursos.unb.br/index.php/editais-temporario/temporario-2026"], ["Efetivos", "https://concursos.unb.br/index.php/efetivos-inicial"]], "ex": [["Substituto, edital unificado 045/2026 (inscrições de 23/04 a 07/05/2026)", "https://concursos.unb.br/index.php/editais-temporario/temporario-2026/2371-edital-de-abertura-n-045-2026"]], "kw": "Sociologia, Ciências Sociais, Saúde Coletiva, Políticas Públicas, visitante"}, {"n": "IFB · Instituto Federal de Brasília", "how": "busca", "d": "Abre professor substituto de Sociologia por campus. Exige licenciatura ou formação pedagógica.", "l": [["Portal do IFB", "https://www.ifb.edu.br/"]], "kw": "professor substituto, sociologia, campus"}, {"n": "IFG, UFG e UEG · campi do entorno", "how": "busca", "d": "Formosa, Luziânia, Valparaíso e Cidade Ocidental abrem substitutos em Ciências Sociais e Administração Pública. Ficam a 40–80 km: avalie o deslocamento.", "l": [["IFG Formosa · substituto de Ciências Sociais (notícia, dez/2025)", "https://folha.qconcursos.com/n/ifg-lanca-edital-de-processo-seletivo-para-o-campus-de-formosa"]], "kw": "substituto, ciências sociais, Formosa, Luziânia"}, {"n": "PCI Concursos", "how": "busca", "d": "Agregador nacional de concursos e seleções. Serve para pegar editais que não aparecem nas buscas; filtre por DF e Goiás.", "l": [["Portal", "https://www.pciconcursos.com.br/"]], "kw": "professor, sociologia, DF"}]}, {"group": "EAD, especializações e escolas de governo", "items": [{"n": "Fiocruz · Educação a Distância (ENSP)", "how": "auto", "d": "Chamadas de docentes a distância, orientadores, conteudistas e tutores para especializações em saúde pública. Continua valendo depois da posse.", "l": [["Processos seletivos", "https://ead.fiocruz.br/editais/"]], "ex": [["Docentes a distância, Saúde do Trabalhador (dez/2026)", "https://ead.fiocruz.br/processo-seletivo-interna/867"]], "kw": "docente a distância, orientador, conteudista, tutor"}, {"n": "Enap · Banco de Colaboradores", "how": "perfil", "d": "Chamadas simplificadas por curso, abertas também a quem está fora do serviço público. Aprovado na formação inicial, você entra no banco e é convidado conforme a demanda. Pago por GECC.", "l": [["Como se inscrever", "https://www.gov.br/pt-br/servicos/inscrever-se-no-banco-de-colaboradores200b-da-enap200b"]], "kw": "chamada simplificada, docente, curso de catálogo"}, {"n": "Enap · mestrados profissionais", "how": "man", "d": "Credenciamento de docentes da pós-graduação stricto sensu, sem vínculo empregatício. A última chamada saiu no fim de 2025, com resultado em 2026.", "l": [["Chamada 134/2025 (PDF)", "https://enap.gov.br/docs/192/SEI_0910220_Edital_134.pdf"]], "kw": "credenciamento, docente, mestrado profissional"}, {"n": "UnB · CEAD e UAB", "how": "busca", "d": "Professor formador, conteudista e orientador de TCC, com bolsa UAB. Há disciplinas de Políticas Públicas de Educação e de Gestão Pública.", "l": [["Portal do CEAD", "https://cead.unb.br/"]], "ex": [["Formador em Políticas Públicas de Educação, edital 009/2026 (PDF)", "https://cead.unb.br/wp-content/uploads/tainacan-items/8428/31950/01_Edital-de-Abertura.pdf"]], "kw": "professor formador, conteudista, UAB"}, {"n": "UAB em outras universidades", "how": "busca", "d": "Universidades de todo o país selecionam professores externos para especializações a distância em gestão pública e saúde. A seleção é remota.", "l": [["UFSCar · Gestão Pública Municipal, edital 16/2026 (PDF)", "https://www.sead.ufscar.br/es/recursos/arquivos/processo-seletivo/processo-seletivo-2026/edital-16-2026/sei_2207268_edital_16.pdf"]], "kw": "professor regente, professor formador, especialização a distância"}, {"n": "Escola de Governo Fiocruz Brasília", "how": "man", "d": "Mestrado profissional, residências e cursos. Por ser seu local de trabalho, os convites costumam vir por contato direto.", "l": [["Portal", "https://www.fiocruzbrasilia.fiocruz.br/"]]}]}, {"group": "Consultorias · organismos internacionais", "items": [{"n": "PNUD · consultorias individuais", "how": "auto", "d": "Portal de parceiros com termo de referência para baixar, data limite e local. O projeto do IBGE (BRA/23/023) e os de justiça e gestão pública abrem consultorias com frequência, várias remotas.", "l": [["Oportunidades", "https://parceiros.undp.org.br/opportunities"], ["IBGE · trabalhe conosco", "https://www.ibge.gov.br/acesso-informacao/institucional/trabalhe-conosco.html"]], "kw": "avaliação, indicadores, ODS, pesquisa qualitativa"}, {"n": "UNESCO · roster de consultores", "how": "perfil", "d": "Projetos 914BRZ com MEC, MDS, MDHC e outros ministérios. Só se candidata quem tem currículo cadastrado. Prazos de uma a duas semanas. Em novembro de 2026 saíram consultorias de avaliação de políticas (edital 03/2026) e de desigualdades educacionais (edital 63/2026).", "l": [["Processos seletivos", "https://roster.brasilia.unesco.org/app/selection-process-list"]], "kw": "avaliação de políticas, desigualdades, educação, juventude"}, {"n": "OPAS/OMS no Brasil", "how": "perfil", "d": "Consultorias nacionais em Brasília, ligadas ao Ministério da Saúde. Em junho de 2026 abriu consultoria de inteligência em saúde e vigilância, muito próxima do seu trabalho no PICAPS.", "l": [["Oportunidades", "https://www.paho.org/pt/oportunidades"]], "ex": [["Inteligência em saúde e vigilância, Brasília (jun/2026)", "https://www.agrobase.com.br/oportunidades/2026/06/consultoria-de-inteligencia-em-saude-e-vigilancia-brasilia-df/"]], "kw": "inteligência em saúde, atenção primária, vigilância"}, {"n": "ONU Brasil · empregos", "how": "auto", "d": "Página única com vagas e consultorias de todas as agências no país, com data limite.", "l": [["Vagas", "https://brasil.un.org/pt-br/jobs"]]}, {"n": "UNvacancies", "how": "busca", "d": "Agregador com a lista do que brasileiros podem disputar, com filtro de remoto.", "l": [["Abertas a brasileiros", "https://unvacancies.org/jobs/open-to/brazilian-nationals"]], "kw": "consultant, evaluation, social research, Brazil"}, {"n": "UNICEF Brasil", "how": "busca", "d": "Consultorias em educação, juventude e proteção social, várias com base em Brasília e remotas.", "l": [["Oportunidade de trabalho", "https://www.unicef.org/brazil/oportunidade-de-trabalho"]], "kw": "consultoria, adolescentes, educação, avaliação"}]}, {"group": "Consultorias · editais nos ministérios", "items": [{"n": "Desenvolvimento Social (MDS)", "how": "busca", "d": "Editais de consultor individual da UNESCO, do PNUD e da FAO em políticas sociais.", "l": [["Editais em seleção 2026", "https://www.gov.br/mds/pt-br/acesso-a-informacao/internacional/editais-em-selecao/2026"]], "kw": "consultor individual, avaliação, assistência social"}, {"n": "Gestão e Inovação (MGI)", "how": "busca", "d": "Consultorias individuais do PNUD e da CEPAL em gestão pública.", "l": [["Vagas de consultoria", "https://www.gov.br/gestao/pt-br/acesso-a-informacao/transparencia-e-prestacao-de-contas/vagas-de-consultoria"]], "kw": "Prodoc, gestão pública, avaliação"}, {"n": "Outros ministérios", "how": "busca", "d": "Educação, Direitos Humanos, Saúde, Igualdade Racial e Mulheres publicam editais de cooperação em PDF, em pastas que mudam a cada ano. A busca pronta da aba Rotina acha os novos.", "l": [["Educação · editais", "https://www.gov.br/mec/pt-br/centrais-de-conteudo/editais"]], "kw": "consultor individual, termo de referência, 914BRZ"}]}, {"group": "Bolsas, pesquisa e fundações de apoio", "items": [{"n": "Ipea · bolsas de pesquisa", "how": "auto", "d": "Dezenas de chamadas por ano, com bolsas de 2 a 12 meses e prazos de cerca de duas semanas. Temas de território, Estado e sociedade civil são frequentes.", "l": [["Chamadas", "https://www.ipea.gov.br/portal/bolsas-de-pesquisa"]], "kw": "PIPA, chamada pública, território, sociedade civil"}, {"n": "CNPq · chamadas abertas", "how": "auto", "d": "Chamadas de projetos e bolsas. Com vínculo institucional, a Universal e as de produtividade são as principais.", "l": [["Abertas para submissão", "https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao"]]}, {"n": "Fiotec", "how": "auto", "d": "Fundação de apoio da Fiocruz. Processos seletivos de pessoal de projeto e chamadas de bolsistas, inclusive para Brasília.", "l": [["Processos em aberto", "https://www.fiotec.fiocruz.br/pt/vagas-projetos/processos-seletivos-simplificados/em-aberto"], ["Chamadas públicas", "https://www.fiotec.fiocruz.br/pt/vagas-projetos/chamadas-publicas/processo-de-selecao"]], "kw": "pesquisador, bolsista, Brasília, GEREB"}, {"n": "Finatec", "how": "auto", "d": "Fundação de apoio da UnB. Seleção de pessoal de projeto e editais de bolsista; o perfil aparece no PDF.", "l": [["Trabalhe conosco", "https://www.finatec.org.br/trabalhe-conosco/"], ["Editais de bolsista", "https://www.finatec.org.br/contratacao/edital-bolsista/"]], "kw": "pesquisador, ciências sociais, bolsista"}, {"n": "CGEE", "how": "auto", "d": "Bolsas e vagas de estudos estratégicos em Brasília.", "l": [["Oportunidades", "https://www.cgee.org.br/oportunidades"]]}, {"n": "FAPDF e Decanato de Pós-Graduação da UnB", "how": "man", "d": "Bolsas de pós-doutorado, com exigência de residir no DF ou na RIDE.", "l": [["Pós-doc DPG/FAPDF 2026 (PDF)", "https://dpg.unb.br/wp-content/uploads/2026/08/Edital-Pos-Doc-DPG_009_2026.pdf"]]}]}, {"group": "Serviço público · depois da posse", "items": [{"n": "SouGov · Currículo e Oportunidades", "how": "perfil", "d": "Vagas de movimentação com GSISTE, função comissionada e cessão em órgãos de Brasília, com inscrição pelo próprio SouGov. Mantenha o currículo do módulo atualizado desde o primeiro dia.", "l": [["Oportunidades do Sigepe", "https://oportunidades.sigepe.gov.br/"]], "kw": "GSISTE, FCE, movimentação, educação, avaliação"}]}];
+var SRC_PENDING=["Escola de Governo do DF (EGOV)", "Escola Superior de Ciências da Saúde (ESCS/Fepecs)", "UEG e UFG (campi do entorno)", "Faculdades privadas de Brasília: UniCEUB, IESB, Católica (UCB), UDF", "Banco Mundial", "BID", "OEI", "IICA", "CAPES (bolsas e Programa de Professor Visitante)", "Inep", "Diário Oficial da União (seção 3, editais)", "Escolas de governo estaduais com EAD (Fundap, ESP, EGPA)"];
+var SRC_TOTAL=SOURCES.reduce(function(a,g){ return a+g.items.length; },0)+SRC_PENDING.length;
+var HOW={auto:"Automática", busca:"Busca diária", man:"Manual", perfil:"Cadastro"};
+var SF={how:"todas", q:""};
+function fold(v){ var x=str(v).toLowerCase(); try{ x=x.normalize("NFD").replace(/[̀-ͯ]/g,""); }catch(e){} return x; }
+function srcMatch(s,g,withHow){
+  if(withHow!==false && SF.how!=="todas" && s.how!==SF.how) return false;
+  if(SF.q){
+    var hay=fold(s.n+" "+s.d+" "+(s.kw||"")+" "+g+" "+HOW[s.how]+" "+s.l.map(function(x){ return x[0]; }).join(" "));
+    var parts=fold(SF.q).split(/\s+/);
+    for(var i=0;i<parts.length;i++){ if(parts[i] && hay.indexOf(parts[i])<0) return false; }
+  }
+  return true;
+}
+function renderSources(){
+  var box=$("srcGroups"); box.textContent="";
+  var chips=$("srcChips"); chips.textContent="";
+  [["todas","Todas"],["auto",HOW.auto],["busca",HOW.busca],["man",HOW.man],["perfil",HOW.perfil]].forEach(function(c){
+    var n=0; SOURCES.forEach(function(g){ g.items.forEach(function(s){ if((c[0]==="todas"||s.how===c[0]) && srcMatch(s,g.group,false)) n++; }); });
+    var b=el("button","chip"); b.type="button"; b.id="srcchip-"+c[0]; b.setAttribute("aria-pressed",String(SF.how===c[0]));
+    b.appendChild(el("span",null,c[1])); b.appendChild(el("span","n",String(n)));
+    b.addEventListener("click",function(){ SF.how=c[0]; renderSources(); });
+    chips.appendChild(b);
+  });
+  var shown=0, groups=0;
+  SOURCES.forEach(function(g){
+    var items=g.items.filter(function(s){ return srcMatch(s,g.group); });
+    if(!items.length) return;
+    groups++; shown+=items.length;
+    var wrap=el("div","group"), h=el("h3"); h.appendChild(el("span",null,g.group)); h.appendChild(el("span","n",String(items.length))); wrap.appendChild(h);
+    items.forEach(function(s){
+      var c=el("div","src"), l1=el("div","line1");
+      l1.appendChild(el("span","name",s.n)); l1.appendChild(el("span","how "+s.how,HOW[s.how]));
+      c.appendChild(l1); c.appendChild(el("p",null,s.d));
+      var links=el("div","links");
+      s.l.forEach(function(x){ var u=safeUrl(x[1]); if(!u) return; var a=el("a",null,x[0]+" ↗"); a.href=u; a.target="_blank"; a.rel="noopener noreferrer"; links.appendChild(a); });
+      c.appendChild(links);
+      if(s.ex && s.ex.length){
+        var ex=el("div","ex"); ex.appendChild(el("b",null,"Já publicou: "));
+        s.ex.forEach(function(x,i){ var u=safeUrl(x[1]); if(!u) return; if(i) ex.appendChild(document.createTextNode(" · ")); var a=el("a",null,x[0]+" ↗"); a.href=u; a.target="_blank"; a.rel="noopener noreferrer"; ex.appendChild(a); });
+        c.appendChild(ex);
+      }
+      if(s.kw){ var kw=el("div","kw"); kw.appendChild(el("b",null,"Busque por: ")); kw.appendChild(document.createTextNode(s.kw)); c.appendChild(kw); }
+      wrap.appendChild(c);
+    });
+    box.appendChild(wrap);
+  });
+  if(!shown) box.appendChild(el("div","empty","Nenhuma fonte com esse filtro. Limpe a busca ou escolha Todas."));
+  $("srcCount").textContent=shown+(shown===1?" fonte":" fontes")+" em "+groups+(groups===1?" grupo":" grupos")+" · "+SRC_TOTAL+" no mapa";
+  var pend=$("srcPending"); pend.textContent="";
+  pend.hidden=!!SF.q || SF.how!=="todas";
+  pend.appendChild(el("h3",null,"Ainda sem endereço conferido"));
+  pend.appendChild(el("p","hint","Estas instituições também abrem seleções na sua área, mas a página de editais não pôde ser conferida nesta rodada. Entram no mapa quando o endereço for verificado."));
+  pend.appendChild(el("p",null,SRC_PENDING.join(" · ")));
+}
+var srcTimer=null;
+$("srcQ").addEventListener("input",function(){ var v=this.value; clearTimeout(srcTimer); srcTimer=setTimeout(function(){ SF.q=v.trim(); renderSources(); },160); });
+
+/* ---------- ready-made searches ---------- */
+var QUERIES=[
+ ["Professor substituto ou visitante em Brasília", '("professor substituto" OR "professor visitante") (sociologia OR "ciências sociais" OR "saúde coletiva" OR "políticas públicas") (Brasília OR UnB OR IFB) edital'],
+ ["Concursos docentes na área (todo o país, para acompanhar)", '"concurso" "magistério superior" (sociologia OR "saúde coletiva" OR "políticas públicas") edital inscrições'],
+ ["Docência a distância e especializações", '("docente a distância" OR "professor formador" OR "professor conteudista" OR "orientador de TCC") ("saúde coletiva" OR "políticas públicas" OR "gestão pública") edital'],
+ ["Consultor individual UNESCO e PNUD nos ministérios", 'site:gov.br ("consultor individual" OR "termo de referência") (UNESCO OR PNUD OR 914BRZ OR BRA) ("ciências sociais" OR "avaliação" OR "políticas públicas")'],
+ ["Avaliação de políticas e pesquisa qualitativa", '(consultoria OR "termo de referência") ("avaliação de políticas" OR "pesquisa qualitativa" OR "avaliação final") Brasil remoto'],
+ ["OPAS e saúde: inteligência em saúde e território", '(OPAS OR PAHO OR "Ministério da Saúde") consultoria ("inteligência em saúde" OR "atenção primária" OR "saúde digital" OR território) Brasília'],
+ ["Bolsas de pesquisa em Brasília", '("chamada pública" OR "seleção de bolsista") (Ipea OR Fiocruz OR CGEE OR Enap OR IBGE) (sociologia OR "ciências sociais" OR "políticas públicas")'],
+ ["Escolas de governo: banco de docentes", '("banco de docentes" OR "banco de colaboradores" OR "credenciamento de docentes") ("escola de governo" OR Enap OR ENSP OR Fiocruz)']
+];
+function renderQueries(){
+  var box=$("queries"); box.textContent="";
+  QUERIES.forEach(function(q,i){
+    var d=el("div","q"); d.appendChild(el("span","lbl",q[0]));
+    d.appendChild(el("code",null,q[1]));
+    var acts=el("div","acts");
+    var g=el("a","btn ghost small","Google, última semana ↗"); g.href="https://www.google.com/search?q="+encodeURIComponent(q[1])+"&tbs=qdr:w"; g.target="_blank"; g.rel="noopener noreferrer";
+    var b=el("button","btn ghost small","Copiar"); b.type="button"; b.id="qcopy-"+i;
+    b.addEventListener("click",function(){
+      try{ navigator.clipboard.writeText(q[1]).then(function(){ b.textContent="Copiado"; },function(){ b.textContent="Selecione o texto acima"; }); }
+      catch(e){ b.textContent="Selecione o texto acima"; }
+    });
+    acts.appendChild(g); acts.appendChild(b); d.appendChild(acts); box.appendChild(d);
+  });
+}
+
+renderSources(); renderQueries(); showTab(); render(); renderSweep(); boot();
+})();
+</script>
+</body>
+</html>
