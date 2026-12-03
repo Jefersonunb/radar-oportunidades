@@ -1,10 +1,10 @@
 {
  "meta": {
-  "date": "2026-12-02",
-  "scanned": 109,
-  "sources": 38,
+  "date": "2026-12-03",
+  "scanned": 65,
+  "sources": 27,
   "kept": 9,
-  "new": 1
+  "new": 0
  },
  "opps": [
   {
@@ -26,7 +26,7 @@
    "pay": "Por produto (valor no termo de referência)",
    "deadline": "2026-12-06",
    "found": "2026-12-01",
-   "checked": "2026-12-02",
+   "checked": "2026-12-03",
    "summary_pt": "Consultoria remota para mapear fontes de dados que permitam produzir os indicadores do ODS 18, de igualdade étnico-racial, no projeto do IBGE com o PNUD.",
    "why": "Mapeamento e análise de fontes, mais documental do que estatístico, num tema de políticas sociais. Combina com a sua experiência com bases de dados de saúde e território.",
    "reqs": [
@@ -38,7 +38,8 @@
    ],
    "apply": "Envio da candidatura para projetos.especiais@ibge.gov.br, conforme o termo de referência baixado no portal de parceiros do PNUD.",
    "next": "No portal, baixe o TR 146/26 pelo botão de download da linha e confira duração e produtos: o contrato precisa terminar antes da sua posse na Enap.",
-   "posted": "2026-11-19"
+   "posted": "2026-11-19",
+   "note": "O portal do PNUD encerra o recebimento em 06/12 às 00h de Brasília: envie a proposta até 05/12."
   },
   {
    "id": "aaca8645847c",
@@ -59,7 +60,7 @@
    "pay": "Por produto (valor na proposta)",
    "deadline": "2026-12-15",
    "found": "2026-12-01",
-   "checked": "2026-12-02",
+   "checked": "2026-12-03",
    "summary_pt": "Avaliação final do projeto de cooperação do PNUD com a Enfam sobre formação e aperfeiçoamento de magistrados. Consultoria individual remota.",
    "why": "Avaliação de projeto de formação, com forte componente qualitativo: é o seu ponto mais forte e conversa com o cargo de Técnico em Assuntos Educacionais.",
    "note": "Na data final, a negociação se encerra às 17h de Brasília.",
@@ -109,7 +110,7 @@
    "next": "Entre hoje no Roster, complete o currículo no sistema e destaque os anos de pesquisa etnográfica e de trabalho com a sociedade civil.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   {
    "id": "b57dd85d4d88",
@@ -146,7 +147,7 @@
    "next": "Confira se você comprova os 5 anos em políticas de Assistência Social e as 2 publicações na área. Se sim, inscreva-se até 03/12.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   {
    "id": "8b373a79123c",
@@ -181,7 +182,7 @@
    "next": "Leia o termo de referência na página e destaque projetos de atenção primária e cooperação. O contrato de 11 meses só é viável se terminar antes da posse.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   {
    "id": "4543466c0a28",
@@ -215,7 +216,7 @@
    "next": "Leia a chamada em PDF, defina a instituição executora (UnB, Fiocruz ou, depois da posse, a Enap) e comece o projeto com folga.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   {
    "id": "e287221f9e8f",
@@ -247,7 +248,8 @@
    "next": "Veja se há grupo na UnB ou na Fiocruz com quem montar a proposta; o prazo permite articular parceiros.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-02"
+   "checked": "2026-12-03",
+   "posted": "2026-11-26"
   },
   {
    "id": "73b044dd548b",
@@ -282,13 +284,13 @@
    "next": "Compare seu Lattes com os critérios do comitê de Sociologia publicados pelo CNPq antes de investir na proposta.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-02"
+   "checked": "2026-12-03"
   },
   {
    "id": "2168989e2dfb",
    "apply": "Candidatura on-line no portal de vagas do UNFPA (botão Apply) até 16/12/2026.",
    "area": "consultoria",
-   "checked": "2026-12-02",
+   "checked": "2026-12-03",
    "company": "UNFPA",
    "contract": "temporario",
    "deadline": "2026-12-16",
