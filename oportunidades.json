@@ -1,9 +1,9 @@
 {
  "meta": {
-  "date": "2026-12-03",
-  "scanned": 65,
+  "date": "2026-12-04",
+  "scanned": 58,
   "sources": 27,
-  "kept": 9,
+  "kept": 7,
   "new": 0
  },
  "opps": [
@@ -26,7 +26,7 @@
    "pay": "Por produto (valor no termo de referência)",
    "deadline": "2026-12-06",
    "found": "2026-12-01",
-   "checked": "2026-12-03",
+   "checked": "2026-12-04",
    "summary_pt": "Consultoria remota para mapear fontes de dados que permitam produzir os indicadores do ODS 18, de igualdade étnico-racial, no projeto do IBGE com o PNUD.",
    "why": "Mapeamento e análise de fontes, mais documental do que estatístico, num tema de políticas sociais. Combina com a sua experiência com bases de dados de saúde e território.",
    "reqs": [
@@ -60,7 +60,7 @@
    "pay": "Por produto (valor na proposta)",
    "deadline": "2026-12-15",
    "found": "2026-12-01",
-   "checked": "2026-12-03",
+   "checked": "2026-12-04",
    "summary_pt": "Avaliação final do projeto de cooperação do PNUD com a Enfam sobre formação e aperfeiçoamento de magistrados. Consultoria individual remota.",
    "why": "Avaliação de projeto de formação, com forte componente qualitativo: é o seu ponto mais forte e conversa com o cargo de Técnico em Assuntos Educacionais.",
    "note": "Na data final, a negociação se encerra às 17h de Brasília.",
@@ -74,80 +74,6 @@
    "apply": "Envio para ic.procurement.br@undp.org, conforme o termo de referência baixado no portal de parceiros do PNUD; no último dia, até as 17h de Brasília.",
    "next": "Baixe o termo de referência no portal, veja se pede experiência prévia em avaliação de projetos de cooperação e monte uma nota metodológica curta com entrevistas e grupos focais.",
    "posted": "2026-12-01"
-  },
-  {
-   "id": "52ff316b2ffd",
-   "url": "https://apiroster.brasilia.unesco.org/api/public/download/de5588ee-d8ef-4a48-b596-08df4a35db56",
-   "area": "consultoria",
-   "contract": "produto",
-   "elig": "remoto",
-   "window": "ate_retorno",
-   "fit": "alta",
-   "title": "914BRZ1155 - EDITAL Nº 60/2026 - 1 vaga - Consultor Individual: estudo sociológico e socioeducacional sobre o Cursinho Popular Fanadeiro – CPOP Minas Novas",
-   "title_pt": "Estudo sociológico e socioeducacional do Cursinho Popular Fanadeiro (CPOP Minas Novas)",
-   "company": "UNESCO · MEC (SECADI)",
-   "source": "UNESCO",
-   "location": "Território nacional, com viagens a Minas Novas (MG)",
-   "mode": "remoto",
-   "lang": "pt",
-   "posted": "2026-11-27",
-   "deadline": "2026-12-03",
-   "summary_pt": "Estudo sobre perfil, trajetórias e permanência dos estudantes de um cursinho popular e sobre fatores sociais, raciais e territoriais do acesso ao ensino superior.",
-   "why": "Pede doutorado em Sociologia e pesquisa de base etnográfica: é a consultoria mais próxima da sua formação nesta varredura.",
-   "note": "Viagens a Minas Novas (MG) quando solicitadas, custeadas pelo projeto. Inscrição só pelo Roster da UNESCO.",
-   "reqs": [
-    "Doutorado em Sociologia, Ciências Humanas ou Sociais Aplicadas (obrigatório)",
-    "Ao menos 4 anos de pesquisa com ênfase em etnografia (obrigatório)",
-    "Ao menos 4 anos em projetos com a sociedade civil (obrigatório)",
-    "Entrevistas semiestruturadas, questionários e análise de dados"
-   ],
-   "tools": [
-    "Currículo preenchido no próprio Roster",
-    "Diploma de doutorado",
-    "Comprovantes de pesquisa etnográfica e de projetos com a sociedade civil"
-   ],
-   "apply": "Cadastro e candidatura na plataforma Roster da UNESCO até 03/12/2026; só vale o que for digitado no sistema.",
-   "next": "Entre hoje no Roster, complete o currículo no sistema e destaque os anos de pesquisa etnográfica e de trabalho com a sociedade civil.",
-   "sector": "inst",
-   "found": "2026-12-01",
-   "checked": "2026-12-03"
-  },
-  {
-   "id": "b57dd85d4d88",
-   "url": "https://www.gov.br/mds/pt-br/acesso-a-informacao/internacional/editais-em-selecao/2026/EDITAL_282026UNESCO.pdf",
-   "area": "consultoria",
-   "contract": "produto",
-   "elig": "remoto",
-   "window": "ate_retorno",
-   "fit": "media",
-   "title": "Projeto 914BRZ3051 - EDITAL 28/2026: Especialista em realizar estudo e avaliação dos resultados e impactos do Serviço de Convivência e Fortalecimento de Vínculos (SCFV)",
-   "title_pt": "Avaliação de resultados e impactos do Serviço de Convivência e Fortalecimento de Vínculos (SCFV)",
-   "company": "UNESCO · MDS",
-   "source": "UNESCO",
-   "location": "Domicílio do consultor (remoto)",
-   "mode": "remoto",
-   "lang": "pt",
-   "posted": "2026-11-29",
-   "deadline": "2026-12-03",
-   "summary_pt": "Avaliação nacional do SCFV no SUAS: efeitos sobre os usuários, qualidade dos grupos e integração com o trabalho social com famílias. Cinco produtos em 330 dias.",
-   "why": "Avaliação qualitativa de política social, com doutorado como critério pontuável. O ponto fraco é a exigência de experiência específica em Assistência Social.",
-   "note": "Exige 5 anos em políticas de Assistência Social e 2 publicações na área. O Roster dá prazo até 03/12; a página do MDS fala em 06/12: candidate-se até 03/12. Contrato de 330 dias.",
-   "reqs": [
-    "Graduação e mestrado em Ciências Sociais, Humanas ou Sociais Aplicadas (obrigatório)",
-    "5 anos em políticas de Assistência Social: assessoria, consultoria, docência ou gestão (obrigatório)",
-    "Ao menos 2 publicações ou trabalhos técnicos sobre Assistência Social (obrigatório)",
-    "Doutorado e experiência em monitoramento e avaliação (desejáveis)"
-   ],
-   "tools": [
-    "Currículo no Roster",
-    "Comprovantes de experiência em Assistência Social",
-    "Duas publicações ou trabalhos técnicos na área"
-   ],
-   "apply": "Candidatura pela plataforma Roster da UNESCO; só vale o que for preenchido no sistema.",
-   "next": "Confira se você comprova os 5 anos em políticas de Assistência Social e as 2 publicações na área. Se sim, inscreva-se até 03/12.",
-   "sector": "inst",
-   "found": "2026-12-01",
-   "checked": "2026-12-03"
   },
   {
    "id": "8b373a79123c",
@@ -182,7 +108,7 @@
    "next": "Leia o termo de referência na página e destaque projetos de atenção primária e cooperação. O contrato de 11 meses só é viável se terminar antes da posse.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   },
   {
    "id": "4543466c0a28",
@@ -216,7 +142,7 @@
    "next": "Leia a chamada em PDF, defina a instituição executora (UnB, Fiocruz ou, depois da posse, a Enap) e comece o projeto com folga.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   },
   {
    "id": "e287221f9e8f",
@@ -248,7 +174,7 @@
    "next": "Veja se há grupo na UnB ou na Fiocruz com quem montar a proposta; o prazo permite articular parceiros.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-03",
+   "checked": "2026-12-04",
    "posted": "2026-11-26"
   },
   {
@@ -284,13 +210,13 @@
    "next": "Compare seu Lattes com os critérios do comitê de Sociologia publicados pelo CNPq antes de investir na proposta.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-03"
+   "checked": "2026-12-04"
   },
   {
    "id": "2168989e2dfb",
    "apply": "Candidatura on-line no portal de vagas do UNFPA (botão Apply) até 16/12/2026.",
    "area": "consultoria",
-   "checked": "2026-12-03",
+   "checked": "2026-12-04",
    "company": "UNFPA",
    "contract": "temporario",
    "deadline": "2026-12-16",
