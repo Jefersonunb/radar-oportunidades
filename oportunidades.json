@@ -1,46 +1,12 @@
 {
  "meta": {
-  "date": "2026-12-05",
-  "scanned": 60,
+  "date": "2026-12-06",
+  "scanned": 55,
   "sources": 27,
-  "kept": 7,
+  "kept": 6,
   "new": 0
  },
  "opps": [
-  {
-   "id": "5d5d636c64e6",
-   "url": "https://parceiros.undp.org.br/opportunities",
-   "area": "consultoria",
-   "contract": "produto",
-   "elig": "remoto",
-   "window": "ate_retorno",
-   "fit": "alta",
-   "sector": "inst",
-   "title": "PROJETO BRA 23/023 - TR 146/26 - Consultoria especializada (pessoa física) para levantamento de fontes de dados para a produção de indicadores relacionados ao ODS 18 - Igualdade Étnico-Racial",
-   "title_pt": "Levantamento de fontes de dados para indicadores do ODS 18 – Igualdade Étnico-Racial (TR 146/26)",
-   "company": "PNUD · IBGE",
-   "source": "PNUD",
-   "location": "Remoto",
-   "mode": "remoto",
-   "lang": "pt",
-   "pay": "Por produto (valor no termo de referência)",
-   "deadline": "2026-12-06",
-   "found": "2026-12-01",
-   "checked": "2026-12-05",
-   "summary_pt": "Consultoria remota para mapear fontes de dados que permitam produzir os indicadores do ODS 18, de igualdade étnico-racial, no projeto do IBGE com o PNUD.",
-   "why": "Mapeamento e análise de fontes, mais documental do que estatístico, num tema de políticas sociais. Combina com a sua experiência com bases de dados de saúde e território.",
-   "reqs": [
-    "Ver no termo de referência: formação, anos de experiência e produtos"
-   ],
-   "tools": [
-    "Currículo no modelo pedido no termo de referência",
-    "Diplomas e comprovantes de experiência"
-   ],
-   "apply": "Envio da candidatura para projetos.especiais@ibge.gov.br, conforme o termo de referência baixado no portal de parceiros do PNUD.",
-   "next": "No portal, baixe o TR 146/26 pelo botão de download da linha e confira duração e produtos: o contrato precisa terminar antes da sua posse na Enap.",
-   "posted": "2026-11-19",
-   "note": "O portal do PNUD encerra o recebimento em 06/12 às 00h de Brasília: envie a proposta até 05/12."
-  },
   {
    "id": "aaca8645847c",
    "url": "https://parceiros.undp.org.br/opportunities",
@@ -60,7 +26,7 @@
    "pay": "Por produto (valor na proposta)",
    "deadline": "2026-12-15",
    "found": "2026-12-01",
-   "checked": "2026-12-05",
+   "checked": "2026-12-06",
    "summary_pt": "Avaliação final do projeto de cooperação do PNUD com a Enfam sobre formação e aperfeiçoamento de magistrados. Consultoria individual remota.",
    "why": "Avaliação de projeto de formação, com forte componente qualitativo: é o seu ponto mais forte e conversa com o cargo de Técnico em Assuntos Educacionais.",
    "note": "Na data final, a negociação se encerra às 17h de Brasília.",
@@ -108,7 +74,7 @@
    "next": "Leia o termo de referência na página e destaque projetos de atenção primária e cooperação. O contrato de 11 meses só é viável se terminar antes da posse.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   },
   {
    "id": "4543466c0a28",
@@ -142,7 +108,7 @@
    "next": "Leia a chamada em PDF, defina a instituição executora (UnB, Fiocruz ou, depois da posse, a Enap) e comece o projeto com folga.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   },
   {
    "id": "e287221f9e8f",
@@ -174,7 +140,7 @@
    "next": "Veja se há grupo na UnB ou na Fiocruz com quem montar a proposta; o prazo permite articular parceiros.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-05",
+   "checked": "2026-12-06",
    "posted": "2026-11-26"
   },
   {
@@ -210,13 +176,13 @@
    "next": "Compare seu Lattes com os critérios do comitê de Sociologia publicados pelo CNPq antes de investir na proposta.",
    "sector": "inst",
    "found": "2026-12-01",
-   "checked": "2026-12-05"
+   "checked": "2026-12-06"
   },
   {
    "id": "2168989e2dfb",
    "apply": "Candidatura on-line no portal de vagas do UNFPA (botão Apply) até 16/12/2026.",
    "area": "consultoria",
-   "checked": "2026-12-05",
+   "checked": "2026-12-06",
    "company": "UNFPA",
    "contract": "temporario",
    "deadline": "2026-12-16",
