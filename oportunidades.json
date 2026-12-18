@@ -1,10 +1,10 @@
 {
  "meta": {
   "date": "2026-12-18",
-  "scanned": 117,
+  "scanned": 121,
   "sources": 47,
-  "kept": 14,
-  "new": 1
+  "kept": 15,
+  "new": 2
  },
  "opps": [
   {
@@ -22,6 +22,7 @@
    "location": "Nacional (projeto pode ser executado em Brasília)",
    "mode": "remoto",
    "next": "Leia a chamada em PDF, defina a instituição executora (UnB, Fiocruz ou, depois da posse, a Enap) e comece o projeto com folga.",
+   "pay": "Até R$ 400 mil por projeto",
    "posted": "2026-11-19",
    "reqs": [
     "Título de doutor",
@@ -41,8 +42,7 @@
    ],
    "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-23-2026/chamada-publica-cnpq-N-23-2026",
    "why": "Chamada temática de sociologia das desigualdades, com prazo longo para montar um projeto com território, saúde ou educação.",
-   "window": "sempre",
-   "pay": "Até R$ 400 mil por projeto"
+   "window": "sempre"
   },
   {
    "id": "e287221f9e8f",
@@ -59,6 +59,7 @@
    "location": "Nacional",
    "mode": "remoto",
    "next": "Veja se há grupo na UnB ou na Fiocruz com quem montar a proposta; o prazo permite articular parceiros.",
+   "pay": "Até R$ 300 mil por projeto",
    "posted": "2026-11-26",
    "reqs": [
     "Título de doutor",
@@ -79,8 +80,7 @@
    ],
    "url": "https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-38-2026/chamada-publica-cnpq-N-38-2026",
    "why": "Tema de sociologia da violência e de políticas públicas; cabe abordagem territorial e qualitativa.",
-   "window": "sempre",
-   "pay": "Até R$ 300 mil por projeto"
+   "window": "sempre"
   },
   {
    "id": "73b044dd548b",
@@ -553,6 +553,45 @@
    "why": "Doutor em Sociologia pode desenvolver projeto próprio em políticas públicas, saúde ou território num centro de referência em ciências sociais, sem sair de Brasília.",
    "window": "sempre",
    "work_lang": "Inglês e português são as línguas oficiais do programa"
+  },
+  {
+   "id": "4ef403c8e600",
+   "apply": "Cadastro e candidatura pelo portal Roster da UNESCO (roster.brasilia.unesco.org), na seleção 914BRZ1164 Edital 06/2026, até 18/12/2026.",
+   "area": "consultoria",
+   "checked": "2026-12-18",
+   "company": "UNESCO · FNDE (Digap)",
+   "contract": "produto",
+   "deadline": "2026-12-18",
+   "elig": "intl",
+   "fit": "media",
+   "found": "2026-12-18",
+   "lang": "pt",
+   "location": "Remoto (encontros eventuais em Brasília)",
+   "mode": "remoto",
+   "next": "Se você soma 8 anos comprovados nas duas exigências, atualize hoje o CV eletrônico no Roster e candidate-se.",
+   "note": "Último dia: 18/12/2026, prazo prorrogado por errata. Pós-graduação exigida em gestão ou políticas públicas ou área correlata: Sociologia depende da aceitação da banca.",
+   "posted": "2026-12-10",
+   "reqs": [
+    "Pós-graduação em Gestão Pública, Administração Pública, Políticas Públicas, Gestão de Projetos ou área correlata",
+    "8 anos de experiência em gestão pública, políticas públicas ou programas e projetos institucionais",
+    "8 anos elaborando documentos técnicos, relatórios, estudos ou diagnósticos",
+    "Desejável: experiência com políticas educacionais na administração pública federal",
+    "Desejável: experiência com transferência de recursos e assistência técnica e financeira"
+   ],
+   "sector": "inst",
+   "source": "UNESCO",
+   "summary_pt": "Cinco consultorias de 330 dias para avaliar, estado por estado, entregas e resultados da assistência técnica e financeira do FNDE à educação básica entre 2023 e 2026.",
+   "title": "914BRZ1164 - EDITAL 06/2026 - 05 vagas - Consultor Individual",
+   "title_pt": "Avaliação de entregas e resultados do PAR, do Pacto pela Retomada de Obras e do Novo PAC Educação, por estado (UNESCO/FNDE, Edital 06/2026)",
+   "tools": [
+    "Cadastro completo no Roster da UNESCO",
+    "Currículo eletrônico preenchido no Roster",
+    "Diploma de doutorado",
+    "Comprovantes de 8 anos de experiência"
+   ],
+   "url": "https://apiroster.brasilia.unesco.org/api/public/download/3d370fae-40e2-48a0-d4b4-08df5517f397",
+   "why": "Avaliação de políticas públicas com recorte territorial em educação, próxima da sua experiência em inteligência territorial na Fiocruz e em gestão pública na UNESCO/SNJ.",
+   "window": "ate_retorno"
   }
  ]
 }
